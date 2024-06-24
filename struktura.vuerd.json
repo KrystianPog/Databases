@@ -3,7 +3,7 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -959.4617000000005,
+    "scrollTop": -1034.9501000000007,
     "scrollLeft": 0,
     "zoomLevel": 0.9,
     "show": {
@@ -259,7 +259,7 @@
           "active": false,
           "left": 6.3335,
           "top": 236.8878,
-          "zIndex": 26,
+          "zIndex": 14,
           "widthName": 60,
           "widthComment": 60,
           "color": "#F44336"
@@ -345,7 +345,7 @@
           "active": false,
           "left": 9.4439,
           "top": 1197.9998,
-          "zIndex": 12,
+          "zIndex": 10,
           "widthName": 60,
           "widthComment": 60,
           "color": "#AC4CAF"
@@ -477,7 +477,7 @@
           "active": false,
           "left": 573.1121,
           "top": 1086.1663,
-          "zIndex": 8,
+          "zIndex": 7,
           "widthName": 60,
           "widthComment": 60,
           "color": "#009688"
@@ -632,7 +632,7 @@
           "active": false,
           "left": 23.9439,
           "top": 954.3872,
-          "zIndex": 37,
+          "zIndex": 15,
           "widthName": 60,
           "widthComment": 60,
           "color": "#607D8B"
@@ -804,7 +804,7 @@
           "active": false,
           "left": 27.111,
           "top": 1407.8325,
-          "zIndex": 13,
+          "zIndex": 11,
           "widthName": 60,
           "widthComment": 60,
           "color": "#9C27B0"
@@ -867,7 +867,7 @@
           "active": false,
           "left": 682.1115,
           "top": 1440.0554,
-          "zIndex": 15,
+          "zIndex": 12,
           "widthName": 60,
           "widthComment": 60,
           "color": "#4CAF50"
@@ -930,7 +930,7 @@
           "active": false,
           "left": 373.5546,
           "top": 1610.0544,
-          "zIndex": 16,
+          "zIndex": 13,
           "widthName": 60,
           "widthComment": 60,
           "color": "#8BC34A"
@@ -1108,7 +1108,7 @@
           "active": false,
           "left": 566.3057,
           "top": 518.1656,
-          "zIndex": 6,
+          "zIndex": 5,
           "widthName": 61.9599609375,
           "widthComment": 60,
           "color": "#B02786"
@@ -1263,7 +1263,7 @@
           "active": false,
           "left": 578.4434,
           "top": 813.5532,
-          "zIndex": 7,
+          "zIndex": 6,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
@@ -1395,7 +1395,7 @@
           "active": false,
           "left": 1372,
           "top": 528.3995,
-          "zIndex": 10,
+          "zIndex": 9,
           "widthName": 60,
           "widthComment": 60,
           "color": "#FF9800"
@@ -1527,7 +1527,7 @@
           "active": false,
           "left": 566.3331,
           "top": 267.1094,
-          "zIndex": 3,
+          "zIndex": 2,
           "widthName": 60,
           "widthComment": 60,
           "color": "#673AB7"
@@ -1613,7 +1613,7 @@
           "active": false,
           "left": 1072.1128,
           "top": 287.6938,
-          "zIndex": 4,
+          "zIndex": 3,
           "widthName": 60,
           "widthComment": 60,
           "color": "#2196F3"
@@ -1676,7 +1676,7 @@
           "active": false,
           "left": 1567.9612,
           "top": 298.251,
-          "zIndex": 5,
+          "zIndex": 4,
           "widthName": 60,
           "widthComment": 60,
           "color": "#00BCD4"
@@ -1808,7 +1808,7 @@
           "active": false,
           "left": 1364.1929,
           "top": 1085.4989,
-          "zIndex": 9,
+          "zIndex": 8,
           "widthName": 60,
           "widthComment": 60,
           "color": "#795548"
