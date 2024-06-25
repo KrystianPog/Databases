@@ -1,5 +1,6 @@
 from faker import Faker
 import numpy as np
+import pandas as pd
 
 fake = Faker('pl_PL', use_weighting=True)
 
@@ -132,3 +133,17 @@ def simulate_repair():
             double_exchange = True
         else:
             single_exchange = True
+
+repair_time_to_choose_with_holidays = pd.bdate_range(start='1/1/2020', end='6/20/2024')
+to_delete_list = ['2020-01-01', '2020-01-06', '2020-4-13', '2020-05-01', '2020-06-11', '2020-11-11', '2020-12-25',
+                '2021-01-01', '2021-01-06', '2021-04-05', '2021-05-03', '2021-06-03', '2021-11-01', '2021-11-11',
+                '2022-01-06', '2022-04-18', '2022-05-03', '2022-06-16', '2022-08-15', '2022-11-01', '2022-11-11', '2022-12-26',
+                '2023-01-06', '2023-04-10', '2023-05-01', '2023-05-03', '2023-06-08', '2023-08-15', '2023-11-01', '2023-11-11', '2023-12-25', '2023-12-26',
+                '2024-01-01', '2024-01-06', '2024-04-01', '2024-05-01', '2024-05-03', '2024-05-19', '2024-05-30']
+repair_time_to_choose_without_holidays = []
+for i in range(len(repair_time_to_choose_with_holidays)):
+    if str(repair_time_to_choose_with_holidays[i].date()) not in to_delete_list:
+        repair_time_to_choose_without_holidays.append(str(repair_time_to_choose_with_holidays[i].date()))
+repair_time = np.random.choice(repair_time_to_choose_without_holidays)
+#miejmy 2 pracowników od wymiany opon, 5 od ogólnych napraw, 2 od olejów. Niech wszyscy będą zatrudnieni przed 2020 to będzie łatwo xD
+#jako że przedział czasowy jest spory to nie musimy się zajmować tym, że 1 pracownik będzie pracował nad kilkunastoma rzeczami na raz

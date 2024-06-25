@@ -3,8 +3,8 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -1034.9501000000007,
-    "scrollLeft": 0,
+    "scrollTop": -825.9501000000007,
+    "scrollLeft": -36,
     "zoomLevel": 0.9,
     "show": {
       "tableComment": true,
@@ -316,36 +316,13 @@
               "widthDataType": 94.94873046875,
               "widthDefault": 60
             }
-          },
-          {
-            "id": "b8603b89-a6cb-41b0-acb1-0438986fa340",
-            "name": "part_cost",
-            "comment": "",
-            "dataType": "DECIMAL",
-            "default": "",
-            "option": {
-              "autoIncrement": false,
-              "primaryKey": false,
-              "unique": false,
-              "notNull": false
-            },
-            "ui": {
-              "active": false,
-              "pk": false,
-              "fk": false,
-              "pfk": false,
-              "widthName": 60,
-              "widthComment": 60,
-              "widthDataType": 60,
-              "widthDefault": 60
-            }
           }
         ],
         "ui": {
-          "active": false,
+          "active": true,
           "left": 9.4439,
           "top": 1197.9998,
-          "zIndex": 10,
+          "zIndex": 20,
           "widthName": 60,
           "widthComment": 60,
           "color": "#AC4CAF"
@@ -1214,7 +1191,7 @@
           },
           {
             "id": "8ed2049f-48e9-42cf-ae6c-afc7d121ad35",
-            "name": "amount",
+            "name": "repair_cost",
             "comment": "",
             "dataType": "DECIMAL",
             "default": "",
@@ -1229,7 +1206,7 @@
               "pk": false,
               "fk": false,
               "pfk": false,
-              "widthName": 60,
+              "widthName": 66.30810546875,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -1263,7 +1240,7 @@
           "active": false,
           "left": 578.4434,
           "top": 813.5532,
-          "zIndex": 6,
+          "zIndex": 18,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
@@ -1834,7 +1811,7 @@
             "02fb15db-a2d1-4cee-8e9d-4df0da036356"
           ],
           "x": 223.91826523437499,
-          "y": 1328.4998,
+          "y": 1307.9998,
           "direction": "bottom"
         },
         "end": {
