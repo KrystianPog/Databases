@@ -3,8 +3,8 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -825.9501000000007,
-    "scrollLeft": -36,
+    "scrollTop": -271,
+    "scrollLeft": 0,
     "zoomLevel": 0.9,
     "show": {
       "tableComment": true,
@@ -164,7 +164,7 @@
           },
           {
             "id": "2698ce4e-b879-4b5a-a652-1f506c898b44",
-            "name": "adress_id",
+            "name": "address_id",
             "comment": "",
             "dataType": "INT",
             "default": "",
@@ -179,7 +179,7 @@
               "pk": false,
               "fk": true,
               "pfk": false,
-              "widthName": 60,
+              "widthName": 65.59716796875,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -230,36 +230,13 @@
               "widthDataType": 60,
               "widthDefault": 60
             }
-          },
-          {
-            "id": "2090c9be-bbd4-4c80-932b-e31c2659cd07",
-            "name": "position",
-            "comment": "",
-            "dataType": "VARCHAR(100)",
-            "default": "",
-            "option": {
-              "autoIncrement": false,
-              "primaryKey": false,
-              "unique": false,
-              "notNull": false
-            },
-            "ui": {
-              "active": false,
-              "pk": false,
-              "fk": false,
-              "pfk": false,
-              "widthName": 60,
-              "widthComment": 60,
-              "widthDataType": 94.94873046875,
-              "widthDefault": 60
-            }
           }
         ],
         "ui": {
           "active": false,
           "left": 6.3335,
           "top": 236.8878,
-          "zIndex": 14,
+          "zIndex": 29,
           "widthName": 60,
           "widthComment": 60,
           "color": "#F44336"
@@ -316,13 +293,36 @@
               "widthDataType": 94.94873046875,
               "widthDefault": 60
             }
+          },
+          {
+            "id": "b8603b89-a6cb-41b0-acb1-0438986fa340",
+            "name": "part_cost",
+            "comment": "",
+            "dataType": "DECIMAL",
+            "default": "",
+            "option": {
+              "autoIncrement": false,
+              "primaryKey": false,
+              "unique": false,
+              "notNull": false
+            },
+            "ui": {
+              "active": false,
+              "pk": false,
+              "fk": false,
+              "pfk": false,
+              "widthName": 60,
+              "widthComment": 60,
+              "widthDataType": 60,
+              "widthDefault": 60
+            }
           }
         ],
         "ui": {
-          "active": true,
+          "active": false,
           "left": 9.4439,
           "top": 1197.9998,
-          "zIndex": 20,
+          "zIndex": 12,
           "widthName": 60,
           "widthComment": 60,
           "color": "#AC4CAF"
@@ -454,7 +454,7 @@
           "active": false,
           "left": 573.1121,
           "top": 1086.1663,
-          "zIndex": 7,
+          "zIndex": 8,
           "widthName": 60,
           "widthComment": 60,
           "color": "#009688"
@@ -580,36 +580,13 @@
               "widthDataType": 60,
               "widthDefault": 60
             }
-          },
-          {
-            "id": "ea597026-e6f6-4005-a919-08b8a67273d5",
-            "name": "repair_type",
-            "comment": "",
-            "dataType": "VARCHAR(30)",
-            "default": "",
-            "option": {
-              "autoIncrement": false,
-              "primaryKey": false,
-              "unique": false,
-              "notNull": false
-            },
-            "ui": {
-              "active": false,
-              "pk": false,
-              "fk": false,
-              "pfk": false,
-              "widthName": 67.0380859375,
-              "widthComment": 60,
-              "widthDataType": 87.71875,
-              "widthDefault": 60
-            }
           }
         ],
         "ui": {
           "active": false,
           "left": 23.9439,
           "top": 954.3872,
-          "zIndex": 15,
+          "zIndex": 11,
           "widthName": 60,
           "widthComment": 60,
           "color": "#607D8B"
@@ -781,7 +758,7 @@
           "active": false,
           "left": 27.111,
           "top": 1407.8325,
-          "zIndex": 11,
+          "zIndex": 13,
           "widthName": 60,
           "widthComment": 60,
           "color": "#9C27B0"
@@ -844,7 +821,7 @@
           "active": false,
           "left": 682.1115,
           "top": 1440.0554,
-          "zIndex": 12,
+          "zIndex": 15,
           "widthName": 60,
           "widthComment": 60,
           "color": "#4CAF50"
@@ -907,7 +884,7 @@
           "active": false,
           "left": 373.5546,
           "top": 1610.0544,
-          "zIndex": 13,
+          "zIndex": 14,
           "widthName": 60,
           "widthComment": 60,
           "color": "#8BC34A"
@@ -1036,7 +1013,7 @@
           },
           {
             "id": "80762f7b-71d8-49d8-abe3-6fef76d8f032",
-            "name": "adress_id",
+            "name": "address_id",
             "comment": "",
             "dataType": "INT",
             "default": "",
@@ -1051,7 +1028,7 @@
               "pk": false,
               "fk": true,
               "pfk": false,
-              "widthName": 60,
+              "widthName": 65.59716796875,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -1085,7 +1062,7 @@
           "active": false,
           "left": 566.3057,
           "top": 518.1656,
-          "zIndex": 5,
+          "zIndex": 31,
           "widthName": 61.9599609375,
           "widthComment": 60,
           "color": "#B02786"
@@ -1191,7 +1168,7 @@
           },
           {
             "id": "8ed2049f-48e9-42cf-ae6c-afc7d121ad35",
-            "name": "repair_cost",
+            "name": "amount",
             "comment": "",
             "dataType": "DECIMAL",
             "default": "",
@@ -1206,7 +1183,7 @@
               "pk": false,
               "fk": false,
               "pfk": false,
-              "widthName": 66.30810546875,
+              "widthName": 60,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -1240,7 +1217,7 @@
           "active": false,
           "left": 578.4434,
           "top": 813.5532,
-          "zIndex": 18,
+          "zIndex": 7,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
@@ -1372,7 +1349,7 @@
           "active": false,
           "left": 1372,
           "top": 528.3995,
-          "zIndex": 9,
+          "zIndex": 10,
           "widthName": 60,
           "widthComment": 60,
           "color": "#FF9800"
@@ -1381,12 +1358,12 @@
       },
       {
         "id": "d0c831eb-22fb-4d6d-b670-abaf89d91486",
-        "name": "adress",
+        "name": "address",
         "comment": "",
         "columns": [
           {
             "id": "7935a1f1-523e-415b-a472-e971051be4a4",
-            "name": "adress_id",
+            "name": "address_id",
             "comment": "",
             "dataType": "INT",
             "default": "",
@@ -1401,7 +1378,7 @@
               "pk": true,
               "fk": false,
               "pfk": false,
-              "widthName": 60,
+              "widthName": 65.59716796875,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -1409,7 +1386,7 @@
           },
           {
             "id": "7c4b0b26-8f7c-4a88-a568-e527182166ed",
-            "name": "adress",
+            "name": "address",
             "comment": "",
             "dataType": "VARCHAR(100)",
             "default": "",
@@ -1504,7 +1481,7 @@
           "active": false,
           "left": 566.3331,
           "top": 267.1094,
-          "zIndex": 2,
+          "zIndex": 27,
           "widthName": 60,
           "widthComment": 60,
           "color": "#673AB7"
@@ -1590,7 +1567,7 @@
           "active": false,
           "left": 1072.1128,
           "top": 287.6938,
-          "zIndex": 3,
+          "zIndex": 4,
           "widthName": 60,
           "widthComment": 60,
           "color": "#2196F3"
@@ -1650,10 +1627,10 @@
           }
         ],
         "ui": {
-          "active": false,
+          "active": true,
           "left": 1567.9612,
           "top": 298.251,
-          "zIndex": 4,
+          "zIndex": 33,
           "widthName": 60,
           "widthComment": 60,
           "color": "#00BCD4"
@@ -1785,7 +1762,7 @@
           "active": false,
           "left": 1364.1929,
           "top": 1085.4989,
-          "zIndex": 8,
+          "zIndex": 9,
           "widthName": 60,
           "widthComment": 60,
           "color": "#795548"
@@ -1811,7 +1788,7 @@
             "02fb15db-a2d1-4cee-8e9d-4df0da036356"
           ],
           "x": 223.91826523437499,
-          "y": 1307.9998,
+          "y": 1328.4998,
           "direction": "bottom"
         },
         "end": {
@@ -1897,11 +1874,37 @@
           "columnIds": [
             "3e24e678-cd12-4c4f-ab56-aeb959f4e29e"
           ],
-          "x": 452.7007359375,
-          "y": 1098.3872000000001,
+          "x": 424.969290625,
+          "y": 1083.0122000000001,
           "direction": "right"
         },
         "constraintName": "fk_vehicles_to_repairs",
+        "visible": true
+      },
+      {
+        "id": "0ed731cc-0d31-4ae9-a919-d8fd8dc42f3d",
+        "identification": false,
+        "relationshipType": "OneOnly",
+        "startRelationshipType": "Dash",
+        "start": {
+          "tableId": "14109006-4433-43fc-86cd-b123d06b5199",
+          "columnIds": [
+            "02fb15db-a2d1-4cee-8e9d-4df0da036356"
+          ],
+          "x": 223.91826523437499,
+          "y": 1197.9998,
+          "direction": "top"
+        },
+        "end": {
+          "tableId": "e6a3c9c8-1607-46c1-98b2-37f97239a055",
+          "columnIds": [
+            "f4827cec-7b2e-4244-906b-83428ad3b1d3"
+          ],
+          "x": 224.45659531249999,
+          "y": 1125.8872000000001,
+          "direction": "bottom"
+        },
+        "constraintName": "fk_parts_to_repairs",
         "visible": true
       },
       {
@@ -1967,7 +1970,7 @@
             "472680c1-4d5b-460d-be66-5ec377cbc9e6"
           ],
           "x": 223.612796875,
-          "y": 490.38779999999997,
+          "y": 469.88779999999997,
           "direction": "bottom"
         },
         "end": {
@@ -1975,7 +1978,7 @@
           "columnIds": [
             "7c8e2573-1461-40f2-be9d-9d2ea5242120"
           ],
-          "x": 238.32231796874999,
+          "x": 224.45659531249999,
           "y": 954.3872,
           "direction": "top"
         },
@@ -2132,7 +2135,7 @@
             "2698ce4e-b879-4b5a-a652-1f506c898b44"
           ],
           "x": 440.89209375,
-          "y": 363.63779999999997,
+          "y": 353.38779999999997,
           "direction": "right"
         },
         "constraintName": "fk_adress_to_staff",
@@ -2148,8 +2151,8 @@
           "columnIds": [
             "5df21bea-47e1-42e9-a37a-4f1fb221f3ff"
           ],
-          "x": 452.7007359375,
-          "y": 1002.3872,
+          "x": 424.969290625,
+          "y": 997.2622,
           "direction": "right"
         },
         "end": {
@@ -2240,32 +2243,6 @@
           "direction": "left"
         },
         "constraintName": "fk_customers_to_sale",
-        "visible": true
-      },
-      {
-        "id": "0ed731cc-0d31-4ae9-a919-d8fd8dc42f3d",
-        "identification": false,
-        "relationshipType": "OneN",
-        "startRelationshipType": "Dash",
-        "start": {
-          "tableId": "14109006-4433-43fc-86cd-b123d06b5199",
-          "columnIds": [
-            "02fb15db-a2d1-4cee-8e9d-4df0da036356"
-          ],
-          "x": 223.91826523437499,
-          "y": 1197.9998,
-          "direction": "top"
-        },
-        "end": {
-          "tableId": "e6a3c9c8-1607-46c1-98b2-37f97239a055",
-          "columnIds": [
-            "f4827cec-7b2e-4244-906b-83428ad3b1d3"
-          ],
-          "x": 238.32231796874999,
-          "y": 1146.3872000000001,
-          "direction": "bottom"
-        },
-        "constraintName": "fk_parts_to_repairs",
         "visible": true
       }
     ]
