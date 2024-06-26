@@ -1,5 +1,5 @@
 from faker import Faker
-from faker_vehicle import VehicleProvider
+from faker_vehicle import vehicles
 import numpy as np
 import pandas as pd
 import datetime
@@ -7,7 +7,6 @@ import mysql.connector
 
 
 fake = Faker('pl_PL', use_weighting=True)
-fake.add_provider(VehicleProvider)
 
 # staff/salaries/address/city table
 address_table = []
@@ -49,11 +48,12 @@ for staf_id in range(1, number_of_staff + 1):
     else:
         leave_date = "NULL"
 
-    job_title = ""
-    salary = 0
+    salary = 5000 + np.random.choice([-300, -200, -100, -50, 50, 100, 200, 300, 400])
+    number_of_promotions = np.random.choice([1, 2, 3], p=[0.7, 0.2, 0.1])
+
     from_date = hire_date
     to_date = leave_date
-    salaries_table.append((staf_id, job_title, salary, from_date, to_date))
+    salaries_table.append((staf_id, salary, from_date, to_date))
 
     address_list = fake.address().split('\n')
     address = address_list[0]
@@ -139,15 +139,15 @@ seen_model = {}
 model_id = 0
 
 for customer_id in range(1, number_of_customers + 1):
-    number_of_vehicles = np.random.choice([1, 2, 3], 1, p=[0.9, 0.08, 0.02])[0]
+    number_of_vehicles = np.random.choice([1, 2, 3], p=[0.9, 0.08, 0.02])
 
     for _ in range(1, number_of_vehicles + 1):
         vehicle_id += 1
-        vehicle_list = fake.vehicle_year_make_model().split(" ", 2)
+        vehicle_list = np.random.choice(vehicles)
 
-        production_year = vehicle_list[0]
-        make = vehicle_list[1]
-        model = vehicle_list[-1]
+        production_year = vehicle_list["Year"]
+        make = vehicle_list["Make"]
+        model = vehicle_list["Model"]
 
         if model not in seen_model.keys():
             model_id += 1
@@ -411,6 +411,248 @@ if(con):
 else:
     print("połączenie nieudane")
 mycursor = con.cursor()
+
+mycursor.execute(
+    """CREATE TABLE address
+(
+  address_id  INT          NOT NULL AUTO_INCREMENT,
+  address     VARCHAR(45)  NULL    ,
+  district    VARCHAR(20)  NULL    ,
+  city_id     INT          NOT NULL,
+  postal_code VARCHAR(10)  NULL    ,
+  PRIMARY KEY (address_id)
+);
+
+ALTER TABLE address
+  ADD CONSTRAINT UQ_address_id UNIQUE (address_id);
+
+CREATE TABLE city
+(
+  city_id INT         NOT NULL AUTO_INCREMENT,
+  city    VARCHAR(45) NULL    ,
+  country VARCHAR(45) NULL    ,
+  PRIMARY KEY (city_id)
+);
+
+ALTER TABLE city
+  ADD CONSTRAINT UQ_city_id UNIQUE (city_id);
+
+CREATE TABLE customers
+(
+  customer_id INT         NOT NULL AUTO_INCREMENT,
+  first_name  VARCHAR(14) NULL    ,
+  last_name   VARCHAR(16) NULL    ,
+  birth_date  DATE        NULL    ,
+  gender      ENUM(1)     NOT NULL,
+  address_id  INT         NOT NULL,
+  phone       VARCHAR     NULL    ,
+  PRIMARY KEY (customer_id)
+);
+
+ALTER TABLE customers
+  ADD CONSTRAINT UQ_customer_id UNIQUE (customer_id);
+
+ALTER TABLE customers
+  ADD CONSTRAINT UQ_phone UNIQUE (phone);
+
+CREATE TABLE inventory
+(
+  part_id  INT NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (part_id)
+);
+
+ALTER TABLE inventory
+  ADD CONSTRAINT UQ_part_id UNIQUE (part_id);
+
+CREATE TABLE make
+(
+  make_id INT         NOT NULL AUTO_INCREMENT,
+  make    VARCHAR(45) NULL    ,
+  PRIMARY KEY (make_id)
+);
+
+ALTER TABLE make
+  ADD CONSTRAINT UQ_make_id UNIQUE (make_id);
+
+CREATE TABLE model
+(
+  model_id INT         NOT NULL AUTO_INCREMENT,
+  model    VARCHAR(45) NULL    ,
+  PRIMARY KEY (model_id)
+);
+
+ALTER TABLE model
+  ADD CONSTRAINT UQ_model_id UNIQUE (model_id);
+
+CREATE TABLE parts
+(
+  part_id   INT         NOT NULL AUTO_INCREMENT,
+  name      VARCHAR(45) NULL    ,
+  part_cost DECIMAL     NULL    ,
+  PRIMARY KEY (part_id)
+);
+
+ALTER TABLE parts
+  ADD CONSTRAINT UQ_part_id UNIQUE (part_id);
+
+CREATE TABLE repair_payment
+(
+  repair_id    INT     NOT NULL,
+  amount       DECIMAL NULL    ,
+  payment_date DATE    NULL    ,
+  PRIMARY KEY (repair_id)
+);
+
+ALTER TABLE repair_payment
+  ADD CONSTRAINT UQ_repair_id UNIQUE (repair_id);
+
+CREATE TABLE repairs
+(
+  repair_id   INT NOT NULL AUTO_INCREMENT,
+  staff_id    INT NOT NULL,
+  vehicle_id  INT NOT NULL,
+  part_id     INT NOT NULL,
+  repair_time     NULL    ,
+  PRIMARY KEY (repair_id)
+);
+
+ALTER TABLE repairs
+  ADD CONSTRAINT UQ_repair_id UNIQUE (repair_id);
+
+CREATE TABLE salaries
+(
+  staff_id  INT  NOT NULL,
+  salary    INT  NULL    ,
+  from_date DATE NULL    ,
+  to_date   DATE NULL    ,
+  PRIMARY KEY (staff_id)
+);
+
+ALTER TABLE salaries
+  ADD CONSTRAINT UQ_staff_id UNIQUE (staff_id);
+
+CREATE TABLE staff
+(
+  staff_id   INT         NOT NULL AUTO_INCREMENT,
+  first_name VARCHAR(14) NULL    ,
+  last_name  VARCHAR(16) NULL    ,
+  birth_date DATE        NULL    ,
+  gender     ENUM(1)     NOT NULL,
+  address_id INT         NOT NULL,
+  hire_date  DATE        NOT NULL,
+  leave_date DATE        NULL    ,
+  PRIMARY KEY (staff_id)
+);
+
+ALTER TABLE staff
+  ADD CONSTRAINT UQ_staff_id UNIQUE (staff_id);
+
+CREATE TABLE vehicle_purchace
+(
+  vehicle_id    INT     NOT NULL,
+  purchace_date DATE    NOT NULL,
+  price         DECIMAL NOT NULL,
+  PRIMARY KEY (vehicle_id)
+);
+
+ALTER TABLE vehicle_purchace
+  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);
+
+CREATE TABLE vehicle_sale
+(
+  vehicle_id INT     NOT NULL,
+  sale_date  DATE    NOT NULL,
+  price      DECIMAL NOT NULL,
+  PRIMARY KEY (vehicle_id)
+);
+
+ALTER TABLE vehicle_sale
+  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);
+
+CREATE TABLE vehicles
+(
+  vehicle_id      INT  NOT NULL AUTO_INCREMENT,
+  model_id        INT  NOT NULL,
+  make_id         INT  NOT NULL,
+  customer_id     INT  NOT NULL,
+  production_year DATE NULL    ,
+  PRIMARY KEY (vehicle_id)
+);
+
+ALTER TABLE vehicles
+  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);
+
+ALTER TABLE inventory
+  ADD CONSTRAINT FK_parts_TO_inventory
+    FOREIGN KEY (part_id)
+    REFERENCES parts (part_id);
+
+ALTER TABLE vehicles
+  ADD CONSTRAINT FK_model_TO_vehicles
+    FOREIGN KEY (model_id)
+    REFERENCES model (model_id);
+
+ALTER TABLE vehicles
+  ADD CONSTRAINT FK_make_TO_vehicles
+    FOREIGN KEY (make_id)
+    REFERENCES make (make_id);
+
+ALTER TABLE repairs
+  ADD CONSTRAINT FK_vehicles_TO_repairs
+    FOREIGN KEY (vehicle_id)
+    REFERENCES vehicles (vehicle_id);
+
+ALTER TABLE repairs
+  ADD CONSTRAINT FK_parts_TO_repairs
+    FOREIGN KEY (part_id)
+    REFERENCES parts (part_id);
+
+ALTER TABLE salaries
+  ADD CONSTRAINT FK_staff_TO_salaries
+    FOREIGN KEY (staff_id)
+    REFERENCES staff (staff_id);
+
+ALTER TABLE repairs
+  ADD CONSTRAINT FK_staff_TO_repairs
+    FOREIGN KEY (staff_id)
+    REFERENCES staff (staff_id);
+
+ALTER TABLE vehicle_purchace
+  ADD CONSTRAINT FK_vehicles_TO_vehicle_purchace
+    FOREIGN KEY (vehicle_id)
+    REFERENCES vehicles (vehicle_id);
+
+ALTER TABLE address
+  ADD CONSTRAINT FK_city_TO_address
+    FOREIGN KEY (city_id)
+    REFERENCES city (city_id);
+
+ALTER TABLE customers
+  ADD CONSTRAINT FK_address_TO_customers
+    FOREIGN KEY (address_id)
+    REFERENCES address (address_id);
+
+ALTER TABLE staff
+  ADD CONSTRAINT FK_address_TO_staff
+    FOREIGN KEY (address_id)
+    REFERENCES address (address_id);
+
+ALTER TABLE vehicle_sale
+  ADD CONSTRAINT FK_vehicles_TO_vehicle_sale
+    FOREIGN KEY (vehicle_id)
+    REFERENCES vehicles (vehicle_id);
+
+ALTER TABLE vehicles
+  ADD CONSTRAINT FK_customers_TO_vehicles
+    FOREIGN KEY (customer_id)
+    REFERENCES customers (customer_id);
+
+ALTER TABLE repair_payment
+  ADD CONSTRAINT FK_repairs_TO_repair_payment
+    FOREIGN KEY (repair_id)
+    REFERENCES repairs (repair_id);""", multi=True
+)
 
 mycursor.close()
 con.close()
