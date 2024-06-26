@@ -3,9 +3,9 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -271,
-    "scrollLeft": 0,
-    "zoomLevel": 0.9,
+    "scrollTop": -988.0335,
+    "scrollLeft": -453.12260000000003,
+    "zoomLevel": 0.8,
     "show": {
       "tableComment": true,
       "columnComment": true,
@@ -405,7 +405,7 @@
           },
           {
             "id": "bab3319f-9a57-441b-9fb7-28ab3809c5b2",
-            "name": "production_date",
+            "name": "production_year",
             "comment": "",
             "dataType": "DATE",
             "default": "",
@@ -420,30 +420,7 @@
               "pk": false,
               "fk": false,
               "pfk": false,
-              "widthName": 95.24072265625,
-              "widthComment": 60,
-              "widthDataType": 60,
-              "widthDefault": 60
-            }
-          },
-          {
-            "id": "67c876a9-aede-4fa6-a863-3b1f8118ef4d",
-            "name": "to_repair",
-            "comment": "",
-            "dataType": "BOOL",
-            "default": "",
-            "option": {
-              "autoIncrement": false,
-              "primaryKey": false,
-              "unique": false,
-              "notNull": true
-            },
-            "ui": {
-              "active": false,
-              "pk": false,
-              "fk": false,
-              "pfk": false,
-              "widthName": 60,
+              "widthName": 95.22802734375,
               "widthComment": 60,
               "widthDataType": 60,
               "widthDefault": 60
@@ -451,10 +428,10 @@
           }
         ],
         "ui": {
-          "active": false,
+          "active": true,
           "left": 573.1121,
           "top": 1086.1663,
-          "zIndex": 8,
+          "zIndex": 36,
           "widthName": 60,
           "widthComment": 60,
           "color": "#009688"
@@ -1627,7 +1604,7 @@
           }
         ],
         "ui": {
-          "active": true,
+          "active": false,
           "left": 1567.9612,
           "top": 298.251,
           "zIndex": 33,
@@ -1822,8 +1799,8 @@
           "columnIds": [
             "224d9114-c06b-425b-8a3a-e1219541e47a"
           ],
-          "x": 680.4222806640626,
-          "y": 1257.6663,
+          "x": 680.4191068359376,
+          "y": 1237.1663,
           "direction": "bottom"
         },
         "constraintName": "fk_model_to_vehicles",
@@ -1848,8 +1825,8 @@
           "columnIds": [
             "6c4d3629-f26e-4bf8-897d-848421d6fd76"
           ],
-          "x": 895.0426419921876,
-          "y": 1257.6663,
+          "x": 895.0331205078126,
+          "y": 1237.1663,
           "direction": "bottom"
         },
         "constraintName": "fk_make_to_vehicles",
@@ -1866,7 +1843,7 @@
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
           "x": 573.1121,
-          "y": 1171.9163,
+          "y": 1161.6663,
           "direction": "left"
         },
         "end": {
@@ -1995,7 +1972,7 @@
           "columnIds": [
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
-          "x": 787.732461328125,
+          "x": 787.726113671875,
           "y": 1086.1663,
           "direction": "top"
         },
@@ -2021,8 +1998,8 @@
           "columnIds": [
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
-          "x": 1002.35282265625,
-          "y": 1129.0413,
+          "x": 1002.34012734375,
+          "y": 1123.9163,
           "direction": "right"
         },
         "end": {
@@ -2177,8 +2154,8 @@
           "columnIds": [
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
-          "x": 1002.35282265625,
-          "y": 1214.7913,
+          "x": 1002.34012734375,
+          "y": 1199.4163,
           "direction": "right"
         },
         "end": {
