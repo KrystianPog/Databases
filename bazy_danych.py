@@ -8,7 +8,7 @@ import datetime
 fake = Faker('pl_PL', use_weighting=True)
 fake.add_provider(VehicleProvider)
 
-# staff/address/city table
+# staff/salaries/address/city table
 address_table = []
 seen_address = {}
 address_id = 0
@@ -16,6 +16,8 @@ address_id = 0
 city_table = []
 seen_city = {}
 city_id = 0
+
+salaries_table = []
 
 staff_table = []
 number_of_staff = 0
@@ -45,6 +47,12 @@ for staf_id in range(1, number_of_staff + 1):
 
     else:
         leave_date = "NULL"
+
+    job_title = ""
+    salary = 0
+    from_date = hire_date
+    to_date = leave_date
+    salaries_table.append((staf_id, job_title, salary, from_date, to_date))
 
     address_list = fake.address().split('\n')
     address = address_list[0]
@@ -119,6 +127,7 @@ for customer_id in range(1, number_of_customers + 1):
 
 # vehicles/make/model table
 vehicles_table = []
+vehicle_id = 0
 
 make_table = []
 seen_make = {}
@@ -128,24 +137,46 @@ model_table = []
 seen_model = {}
 model_id = 0
 
-for vehicle_id in range(1, number_of_customers + 1):
-    vehicle_list = fake.vehicle_year_make_model().split(" ", 2)
+for customer_id in range(1, number_of_customers + 1):
+    number_of_vehicles = np.random.choice([1, 2, 3], 1, p=[0.9, 0.08, 0.02])[0]
 
-    production_year = vehicle_list[0]
-    make = vehicle_list[1]
-    model = vehicle_list[-1]
+    for _ in range(1, number_of_vehicles + 1):
+        vehicle_id += 1
+        vehicle_list = fake.vehicle_year_make_model().split(" ", 2)
 
-    if model not in seen_model.keys():
-        model_id += 1
-        seen_model.update({model: model_id})
-        model_table.append((model_id, model))
+        production_year = vehicle_list[0]
+        make = vehicle_list[1]
+        model = vehicle_list[-1]
 
-    if make not in seen_make.keys():
-        make_id += 1
-        seen_make.update({make: make_id})
-        make_table.append((make_id, make))
+        if model not in seen_model.keys():
+            model_id += 1
+            seen_model.update({model: model_id})
+            model_table.append((model_id, model))
 
-    vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], production_year))
+        if make not in seen_make.keys():
+            make_id += 1
+            seen_make.update({make: make_id})
+            make_table.append((make_id, make))
+
+        vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], customer_id, production_year))
+
+#vehicle_purchace/vehicle_sale table
+vehicles_to_buy = sorted(np.random.choice(range(1, vehicle_id + 1), vehicle_id // 10, replace=False))
+
+vehicle_purchace_table = []
+vehicle_sale_table = []
+
+for vehicle_id in vehicles_to_buy:
+    purchace_date = fake.date_between(start_date=datetime.date(2020, 1, 1))
+    price=0
+    vehicle_purchace_table.append((vehicle_id, str(purchace_date), price))
+
+    sale = np.random.rand()
+
+    if sale <= 0.9:
+        sale_date = fake.date_between(start_date=purchace_date)
+        price += 0
+        vehicle_sale_table.append((vehicle_id, sale_date, price))
 
 #repairs/parts/inventory table
 
