@@ -3,9 +3,9 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -189,
-    "scrollLeft": -877,
-    "zoomLevel": 0.9,
+    "scrollTop": -752.7632,
+    "scrollLeft": -626.609375,
+    "zoomLevel": 0.8,
     "show": {
       "tableComment": true,
       "columnComment": true,
@@ -1038,7 +1038,7 @@
             "id": "a402b6fe-c216-4511-bae5-14d1cdb068fc",
             "name": "phone",
             "comment": "",
-            "dataType": "VARCHAR",
+            "dataType": "VARCHAR(10)",
             "default": "",
             "option": {
               "autoIncrement": false,
@@ -1053,7 +1053,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 64.6005859375,
+              "widthDataType": 87.71875,
               "widthDefault": 60
             }
           }
@@ -1062,7 +1062,7 @@
           "active": false,
           "left": 1045.3335,
           "top": 524.4156,
-          "zIndex": 181,
+          "zIndex": 236,
           "widthName": 61.9599609375,
           "widthComment": 60,
           "color": "#B02786"
@@ -1363,7 +1363,7 @@
           }
         ],
         "ui": {
-          "active": true,
+          "active": false,
           "left": 1044.9442,
           "top": 267.1094,
           "zIndex": 226,
