@@ -3,8 +3,8 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -988.0335,
-    "scrollLeft": -453.12260000000003,
+    "scrollTop": -519,
+    "scrollLeft": -510,
     "zoomLevel": 0.8,
     "show": {
       "tableComment": true,
@@ -428,7 +428,7 @@
           }
         ],
         "ui": {
-          "active": true,
+          "active": false,
           "left": 573.1121,
           "top": 1086.1663,
           "zIndex": 36,
@@ -1518,69 +1518,6 @@
           },
           {
             "id": "233e8dd4-f48d-4ccc-9a2e-eadce44b0a6f",
-            "name": "country_id",
-            "comment": "",
-            "dataType": "INT",
-            "default": "",
-            "option": {
-              "autoIncrement": false,
-              "primaryKey": false,
-              "unique": false,
-              "notNull": true
-            },
-            "ui": {
-              "active": false,
-              "pk": false,
-              "fk": true,
-              "pfk": false,
-              "widthName": 61.97900390625,
-              "widthComment": 60,
-              "widthDataType": 60,
-              "widthDefault": 60
-            }
-          }
-        ],
-        "ui": {
-          "active": false,
-          "left": 1072.1128,
-          "top": 287.6938,
-          "zIndex": 4,
-          "widthName": 60,
-          "widthComment": 60,
-          "color": "#2196F3"
-        },
-        "visible": true
-      },
-      {
-        "id": "3f4e4198-11ef-4297-ab74-bfae4bc7a62f",
-        "name": "country",
-        "comment": "",
-        "columns": [
-          {
-            "id": "9447e0c7-48fd-49f3-9174-ccf5dcb36dbe",
-            "name": "country_id",
-            "comment": "",
-            "dataType": "INT",
-            "default": "",
-            "option": {
-              "autoIncrement": true,
-              "primaryKey": true,
-              "unique": true,
-              "notNull": true
-            },
-            "ui": {
-              "active": false,
-              "pk": true,
-              "fk": false,
-              "pfk": false,
-              "widthName": 61.97900390625,
-              "widthComment": 60,
-              "widthDataType": 60,
-              "widthDefault": 60
-            }
-          },
-          {
-            "id": "8cb2bc0e-9146-4ee5-bc15-faccc8ed7c91",
             "name": "country",
             "comment": "",
             "dataType": "VARCHAR(100)",
@@ -1604,13 +1541,13 @@
           }
         ],
         "ui": {
-          "active": false,
-          "left": 1567.9612,
-          "top": 298.251,
-          "zIndex": 33,
+          "active": true,
+          "left": 1072.1128,
+          "top": 287.6938,
+          "zIndex": 50,
           "widthName": 60,
           "widthComment": 60,
-          "color": "#00BCD4"
+          "color": "#2196F3"
         },
         "visible": true
       },
@@ -2012,32 +1949,6 @@
           "direction": "left"
         },
         "constraintName": "fk_vehicles_to_purchace",
-        "visible": true
-      },
-      {
-        "id": "9ada56b7-571b-4a9c-8d9d-b7ac802c6e47",
-        "identification": false,
-        "relationshipType": "OneOnly",
-        "startRelationshipType": "Dash",
-        "start": {
-          "tableId": "3f4e4198-11ef-4297-ab74-bfae4bc7a62f",
-          "columnIds": [
-            "9447e0c7-48fd-49f3-9174-ccf5dcb36dbe"
-          ],
-          "x": 1567.9612,
-          "y": 353.251,
-          "direction": "left"
-        },
-        "end": {
-          "tableId": "896f319c-24b1-41fb-87d6-2a4348e3daa5",
-          "columnIds": [
-            "233e8dd4-f48d-4ccc-9a2e-eadce44b0a6f"
-          ],
-          "x": 1503.040534375,
-          "y": 352.9438,
-          "direction": "right"
-        },
-        "constraintName": "fk_country_to_city",
         "visible": true
       },
       {

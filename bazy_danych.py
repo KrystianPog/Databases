@@ -8,7 +8,7 @@ import datetime
 fake = Faker('pl_PL', use_weighting=True)
 fake.add_provider(VehicleProvider)
 
-# customers/address/city table
+# staff/address/city table
 address_table = []
 seen_address = {}
 address_id = 0
@@ -17,53 +17,6 @@ city_table = []
 seen_city = {}
 city_id = 0
 
-customers_table = []
-number_of_customers = 0
-
-while number_of_customers < 900:
-    number_of_customers = int(np.random.normal(1000, 5))
-
-for customer_id in range(1, number_of_customers + 1):
-    gender = np.random.rand()
-
-    if gender <= 0.517:
-        first_name = fake.first_name_female()
-        last_name = fake.last_name_female()
-        gender = "F"
-
-    else:
-        first_name = fake.first_name_male()
-        last_name = fake.last_name_male()
-        gender = "M"
-
-    birth_date = str(fake.date_of_birth(minimum_age=18, maximum_age=80))
-    phone = fake.phone_number()
-
-    address_list = fake.address().split('\n')
-    address = address_list[0]
-
-    city_list = address_list[1].split(" ", 1)
-    postal_code = city_list[0]
-    city = city_list[-1]
-
-    if address not in seen_address.keys():
-        address_id += 1
-        seen_address.update({address: address_id})
-        customers_table.append((customer_id, first_name, last_name, birth_date, gender, address_id, phone))
-
-        if city not in seen_city.keys():
-            city_id += 1
-            seen_city.update({city: city_id})
-            address_table.append((address_id, address, city_id, postal_code))
-            city_table.append((city_id, city, 'Poland'))
-
-        else:
-            address_table.append((address_id, address, seen_city[city], postal_code))
-
-    else:
-        customers_table.append((customer_id, first_name, last_name, birth_date, gender, seen_address[address], phone))
-
-# staff/address/city table
 staff_table = []
 number_of_staff = 0
 
@@ -116,6 +69,53 @@ for staf_id in range(1, number_of_staff + 1):
 
     else:
         staff_table.append((staf_id, first_name, last_name, str(birth_date), gender, seen_address[address], str(hire_date), str(leave_date)))
+
+# customers/address/city table
+customers_table = []
+number_of_customers = 0
+
+while number_of_customers < 900:
+    number_of_customers = int(np.random.normal(1000, 5))
+
+for customer_id in range(1, number_of_customers + 1):
+    gender = np.random.rand()
+
+    if gender <= 0.517:
+        first_name = fake.first_name_female()
+        last_name = fake.last_name_female()
+        gender = "F"
+
+    else:
+        first_name = fake.first_name_male()
+        last_name = fake.last_name_male()
+        gender = "M"
+
+    birth_date = str(fake.date_of_birth(minimum_age=18, maximum_age=80))
+    phone = fake.phone_number()
+
+    address_list = fake.address().split('\n')
+    address = address_list[0]
+
+    city_list = address_list[1].split(" ", 1)
+    postal_code = city_list[0]
+    city = city_list[-1]
+
+    if address not in seen_address.keys():
+        address_id += 1
+        seen_address.update({address: address_id})
+        customers_table.append((customer_id, first_name, last_name, birth_date, gender, address_id, phone))
+
+        if city not in seen_city.keys():
+            city_id += 1
+            seen_city.update({city: city_id})
+            address_table.append((address_id, address, city_id, postal_code))
+            city_table.append((city_id, city, 'Poland'))
+
+        else:
+            address_table.append((address_id, address, seen_city[city], postal_code))
+
+    else:
+        customers_table.append((customer_id, first_name, last_name, birth_date, gender, seen_address[address], phone))
 
 # vehicles/make/model table
 vehicles_table = []
