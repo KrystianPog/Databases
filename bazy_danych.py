@@ -3,6 +3,7 @@ from faker_vehicle import VehicleProvider
 import numpy as np
 import pandas as pd
 import datetime
+import mysql.connector
 
 
 fake = Faker('pl_PL', use_weighting=True)
@@ -261,7 +262,7 @@ def simulate_repair():
         prob = np.random.random()
         if prob < 0.15:
             staff = np.random.choice()
-            vehicle = np.random.choice
+            vehicle = np.random.choice()
             time = np.random.choice(repair_time_to_choose_without_holidays)
             part = np.random.choice(suspension_parts,3,replace=False, p = suspension_parts_prob)
             for i in range(3):
@@ -399,4 +400,11 @@ payment_date = repair_time #to nie wiem czy ew. nie zmienić
 amount = []
 for i in range(repair_id):
     amount.append(part_id[i]+50)
+
+con = mysql.connector.connect(
+    host = "giniewicz.it",
+    user = "team17",
+    password = "te@m24it",
+    database = "team17"
+)
 
