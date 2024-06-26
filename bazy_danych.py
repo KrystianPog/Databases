@@ -105,9 +105,31 @@ for staf_id in range(1, number_of_staff + 1):
 
 #repairs/parts/inventory table
 
+#parts:
+
+parts_part_id = []
+parts_part_cost = [60,60,200,100,80,50,50,100,120,200,150,80,80,50,400,140,100,30,50,70,50,50,70]
+parts_name= ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm",  "stabilizer link", 'tie rod', "wheel bearing front", "wheel bearing rear"
+                   "disc front", "disc rear", "pads front", "pads rear", "cables", "caliper",'tire',"brake fluid", 'radiator fluid', 'engine oil', 'gear oil', 'oil filter', 'air filter', 'fuel filter']
+parts_part_type = ["S","S","S","S","S","S","S","S","S","B","B","B","B","B","B","T","F","F","F","F","F","F","F"]
+for i in range(len(parts_part_type)):
+    parts_part_id.append(i+1)
+
+
+#inventory:
+
+inventory_part_id = parts_part_id
+inventory_quantity = []
+for i in range(len(inventory_part_id)):
+    inventory_quantity.append(np.random.normal(50,10))
+
+
 #mamy duży warsztat - zmniejszyłbym liczbę pracowników do 30/40 mam rozpisane wszystkie stanowiska jakby co - więc najlepiej, żeby zajmował się naprawami szybkimi
 #zawieszenie, hamulce, opony. I teraz tak:
 #dla uproszczenie przyjmujemy, że każda część pasuje do każdego samochodu. Wiemy, że nie jest to zgodne z prawdą do końca, ale byśmy się pochlastali. To samo z rodzajami oleju
+
+
+#repairs:
 
 repair_type = ['suspension', 'brake', 'tires', 'fluids']
 suspension_parts = ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm",  "stabilizer link", 'tie rod', "wheel bearing front", "wheel bearing rear"]
@@ -130,9 +152,14 @@ pads_rear_cost = [80,120]
 cables_cost = 50
 caliper_cost = [400, 500]
 #caliper cost with brake oil
-fluids_parts = ["brake fluid", 'radiator fluid', 'engine oil', 'gear oil', 'oil filter', 'air filter', 'fuel filter'] #tutaj bez prawdo jeszcze
+fluids_parts = ["brake fluid", 'radiator fluid', 'engine oil', 'gear oil', 'oil filter', 'air filter', 'fuel filter']
 fluids_parts_prob = [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2]
 tire_exchange_cost = [140, 200] # za wszystkie 4 koła
+repair_id = []
+staff_id = []
+vehicle_id = []
+part_id = []
+repair_time = []
 def simulate_repair():
     p = np.random.random()
     if p <0.8:
@@ -149,13 +176,12 @@ def simulate_repair():
             full_suspension_repair = True
         elif prob < 0.15:
             prob3 = np.random.choice(["upper", "rear"])
-            full_suspension_one_side = True
+            full_suspension_one_side = [""]
         elif prob < 0.35:
             prob3 = np.random.choice(["upper", "rear"])
             double_suspension_one_side = True
         else:
-            prob3 = np.random.choice(["upper", "rear"])
-            one_suspensions_part_one_side = True
+            one_suspensions_part_one_side = np.random.choice(suspension_parts,p=suspension_parts_prob)
 
             
 

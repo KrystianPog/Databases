@@ -3,7 +3,7 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -271,
+    "scrollTop": -150,
     "scrollLeft": 0,
     "zoomLevel": 0.9,
     "show": {
@@ -236,7 +236,7 @@
           "active": false,
           "left": 6.3335,
           "top": 236.8878,
-          "zIndex": 29,
+          "zIndex": 13,
           "widthName": 60,
           "widthComment": 60,
           "color": "#F44336"
@@ -316,13 +316,36 @@
               "widthDataType": 60,
               "widthDefault": 60
             }
+          },
+          {
+            "id": "862ae1b1-6fe3-4ef3-9f2d-8d6d4810e517",
+            "name": "part_type",
+            "comment": "",
+            "dataType": "VARCHAR(1)",
+            "default": "",
+            "option": {
+              "autoIncrement": false,
+              "primaryKey": false,
+              "unique": false,
+              "notNull": false
+            },
+            "ui": {
+              "active": false,
+              "pk": false,
+              "fk": false,
+              "pfk": false,
+              "widthName": 60,
+              "widthComment": 60,
+              "widthDataType": 80.48876953125,
+              "widthDefault": 60
+            }
           }
         ],
         "ui": {
           "active": false,
           "left": 9.4439,
           "top": 1197.9998,
-          "zIndex": 12,
+          "zIndex": 23,
           "widthName": 60,
           "widthComment": 60,
           "color": "#AC4CAF"
@@ -454,7 +477,7 @@
           "active": false,
           "left": 573.1121,
           "top": 1086.1663,
-          "zIndex": 8,
+          "zIndex": 4,
           "widthName": 60,
           "widthComment": 60,
           "color": "#009688"
@@ -586,7 +609,7 @@
           "active": false,
           "left": 23.9439,
           "top": 954.3872,
-          "zIndex": 11,
+          "zIndex": 24,
           "widthName": 60,
           "widthComment": 60,
           "color": "#607D8B"
@@ -758,7 +781,7 @@
           "active": false,
           "left": 27.111,
           "top": 1407.8325,
-          "zIndex": 13,
+          "zIndex": 9,
           "widthName": 60,
           "widthComment": 60,
           "color": "#9C27B0"
@@ -821,7 +844,7 @@
           "active": false,
           "left": 682.1115,
           "top": 1440.0554,
-          "zIndex": 15,
+          "zIndex": 11,
           "widthName": 60,
           "widthComment": 60,
           "color": "#4CAF50"
@@ -884,7 +907,7 @@
           "active": false,
           "left": 373.5546,
           "top": 1610.0544,
-          "zIndex": 14,
+          "zIndex": 10,
           "widthName": 60,
           "widthComment": 60,
           "color": "#8BC34A"
@@ -1062,7 +1085,7 @@
           "active": false,
           "left": 566.3057,
           "top": 518.1656,
-          "zIndex": 31,
+          "zIndex": 14,
           "widthName": 61.9599609375,
           "widthComment": 60,
           "color": "#B02786"
@@ -1217,7 +1240,7 @@
           "active": false,
           "left": 578.4434,
           "top": 813.5532,
-          "zIndex": 7,
+          "zIndex": 3,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
@@ -1349,7 +1372,7 @@
           "active": false,
           "left": 1372,
           "top": 528.3995,
-          "zIndex": 10,
+          "zIndex": 6,
           "widthName": 60,
           "widthComment": 60,
           "color": "#FF9800"
@@ -1481,7 +1504,7 @@
           "active": false,
           "left": 566.3331,
           "top": 267.1094,
-          "zIndex": 27,
+          "zIndex": 12,
           "widthName": 60,
           "widthComment": 60,
           "color": "#673AB7"
@@ -1567,7 +1590,7 @@
           "active": false,
           "left": 1072.1128,
           "top": 287.6938,
-          "zIndex": 4,
+          "zIndex": 2,
           "widthName": 60,
           "widthComment": 60,
           "color": "#2196F3"
@@ -1627,10 +1650,10 @@
           }
         ],
         "ui": {
-          "active": true,
+          "active": false,
           "left": 1567.9612,
           "top": 298.251,
-          "zIndex": 33,
+          "zIndex": 15,
           "widthName": 60,
           "widthComment": 60,
           "color": "#00BCD4"
@@ -1762,7 +1785,7 @@
           "active": false,
           "left": 1364.1929,
           "top": 1085.4989,
-          "zIndex": 9,
+          "zIndex": 5,
           "widthName": 60,
           "widthComment": 60,
           "color": "#795548"
@@ -1788,7 +1811,7 @@
             "02fb15db-a2d1-4cee-8e9d-4df0da036356"
           ],
           "x": 223.91826523437499,
-          "y": 1328.4998,
+          "y": 1348.9998,
           "direction": "bottom"
         },
         "end": {
