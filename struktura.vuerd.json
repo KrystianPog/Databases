@@ -3,9 +3,9 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -650,
-    "scrollLeft": 0,
-    "zoomLevel": 0.9,
+    "scrollTop": -650.9805,
+    "scrollLeft": -25.6,
+    "zoomLevel": 0.8,
     "show": {
       "tableComment": true,
       "columnComment": true,
@@ -1145,10 +1145,10 @@
           }
         ],
         "ui": {
-          "active": false,
+          "active": true,
           "left": 12.5,
           "top": 672.7597,
-          "zIndex": 4,
+          "zIndex": 15,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
