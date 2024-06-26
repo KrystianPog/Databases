@@ -408,7 +408,8 @@ con = mysql.connector.connect(
 
 mycursor = con.cursor()
 
-mycursor.execute("""""")
+mycursor.execute("""
+""")
 
 mycursor.close()
 con.close()

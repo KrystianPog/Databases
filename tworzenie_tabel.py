@@ -95,10 +95,11 @@ mycursor.execute(
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS repair_payment
 (
-  repair_id    INT     NOT NULL,
+  payment_id    INT     NOT NULL,
+  repair_id INT NOT NULL,
   amount       DECIMAL NULL    ,
   payment_date DATE    NULL    ,
-  PRIMARY KEY (repair_id)
+  PRIMARY KEY (payment_id)
 );""")
 
 # do poprawy repair time
