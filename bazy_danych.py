@@ -199,11 +199,23 @@ caliper_cost = [400, 500]
 fluids_parts = ["brake fluid", 'radiator fluid', 'engine oil', 'gear oil', 'oil filter', 'air filter', 'fuel filter']
 fluids_parts_prob = [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2]
 tire_exchange_cost = [140, 200] # za wszystkie 4 koła
-repair_id = []
+repair_id = [0]
 staff_id = []
 vehicle_id = []
 part_id = []
 repair_time = []
+
+repair_time_to_choose_with_holidays = pd.bdate_range(start='1/1/2020', end='6/20/2024')
+to_delete_list = ['2020-01-01', '2020-01-06', '2020-4-13', '2020-05-01', '2020-06-11', '2020-11-11', '2020-12-25',
+                '2021-01-01', '2021-01-06', '2021-04-05', '2021-05-03', '2021-06-03', '2021-11-01', '2021-11-11',
+                '2022-01-06', '2022-04-18', '2022-05-03', '2022-06-16', '2022-08-15', '2022-11-01', '2022-11-11', '2022-12-26',
+                '2023-01-06', '2023-04-10', '2023-05-01', '2023-05-03', '2023-06-08', '2023-08-15', '2023-11-01', '2023-11-11', '2023-12-25', '2023-12-26',
+                '2024-01-01', '2024-01-06', '2024-04-01', '2024-05-01', '2024-05-03', '2024-05-19', '2024-05-30']
+repair_time_to_choose_without_holidays = []
+for i in range(len(repair_time_to_choose_with_holidays)):
+    if str(repair_time_to_choose_with_holidays[i].date()) not in to_delete_list:
+        repair_time_to_choose_without_holidays.append(str(repair_time_to_choose_with_holidays[i].date()))
+
 def simulate_repair():
     p = np.random.random()
     if p <0.8:
@@ -216,16 +228,37 @@ def simulate_repair():
 
     if "S" in repair_type:
         prob = np.random.random()
-        if prob < 0.05:
-            full_suspension_repair = True
-        elif prob < 0.15:
-            prob3 = np.random.choice(["upper", "rear"])
-            full_suspension_one_side = [""]
+        if prob < 0.15:
+            staff = np.random.choice()
+            vehicle = np.random.choice
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            part = np.random.choice(suspension_parts,3,replace=False, p = suspension_parts_prob)
+            for i in range(3):
+                repair_id.append(repair_id[-1] + 1)
+                repair_time.append(time)
+                part_id.append(parts_name.index(part[i]))
+                staff_id.append(staff)
+                vehicle_id.append(vehicle)
+
         elif prob < 0.35:
-            prob3 = np.random.choice(["upper", "rear"])
-            double_suspension_one_side = True
+                staff = np.random.choice()
+                vehicle = np.random.choice
+                time = np.random.choice(repair_time_to_choose_without_holidays)
+                part = np.random.choice(suspension_parts,2,replace=False, p = suspension_parts_prob)
+                for i in range(2):
+                    repair_id.append(repair_id[-1] + 1)
+                    repair_time.append(time)
+                    part_id.append(parts_name.index(part[i]))
+                    staff_id.append(staff)
+                    vehicle_id.append(vehicle)
+
         else:
-            one_suspensions_part_one_side = np.random.choice(suspension_parts,p=suspension_parts_prob)
+            repair_id.append(repair_id[-1] + 1)
+            repair_time.append(np.random.choice(repair_time_to_choose_without_holidays))
+            part = np.random.choice(suspension_parts,p=suspension_parts_prob)
+            part_id.append(parts_name.index(part))
+            staff_id.append(np.random.choice())
+            vehicle_id.append(np.random.choice())
 
             
 
@@ -233,37 +266,106 @@ def simulate_repair():
     if "B" in repair_type:
         prob = np.random.random()
         if prob < 0.15:
-            full_brake_repair_and_brake_oil = True
-        elif prob < 0.5:
-            two_parts_brake_repair_brake_oil = True
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            part = np.random.choice(brakes_parts,2,replace=False,p=brakes_parts_prob)
+            for i in range(2):
+                repair_id.append(repair_id[-1] + 1)
+                repair_time.append(time)
+                part_id.append(parts_name.index(part[i]))
+                staff_id.append(staff)
+                vehicle_id.append(vehicle)
+
+            repair_id.append(repair_id[-1] + 1)
+            repair_time.append(time)
+            part = "brake fluid"
+            part_id.append(parts_name.index(part))
+            staff_id.append(staff)
+            vehicle_id.append(vehicle)
         else:
-            brake_one_part_repair_and_brake_oil = True
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            repair_id.append(repair_id[-1] + 1)
+            repair_time.append(time)
+            part = np.random.choice(brakes_parts,p=brakes_parts_prob)
+            part_id.append(parts_name.index(part))
+            staff_id.append(staff)
+            vehicle_id.append(vehicle)
+
+            repair_id.append(repair_id[-1] + 1)
+            repair_time.append(time)
+            part = "brake fluid"
+            part_id.append(parts_name.index(part))
+            staff_id.append(staff)
+            vehicle_id.append(vehicle)
+            
 
     if "T" in repair_type:
         prob = np.random.random()
         if prob < 0.8:
-            full_tire_exchange = True
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            for i in range(4):
+                repair_id.append(repair_id[-1] + 1)
+                repair_time.append(time)
+                part = "tire"
+                part_id.append(parts_name.index(part))
+                staff_id.append(staff)
+                vehicle_id.append(vehicle)
+
         else:
-            one_pair_exchange = True
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            for i in range(2):
+                repair_id.append(repair_id[-1] + 1)
+                repair_time.append(time)
+                part = "tire"
+                part_id.append(parts_name.index(part))
+                staff_id.append(staff)
+                vehicle_id.append(vehicle)
     if "F" in repair_type:
         prob = np.random.random()
-        if prob < 0.3:
-            filters_exchange = True
-        elif prob < 0.6:
-            double_exchange = True
+        if prob < 0.5:
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            part = np.random.choice(fluids_parts,2,replace=False,p=fluids_parts_prob)
+            for i in range(2):
+                repair_id.append(repair_id[-1] + 1)
+                repair_time.append(time)
+                part_id.append(parts_name.index(part[i]))
+                staff_id.append(staff)
+                vehicle_id.append(vehicle)
         else:
-            single_exchange = True
+            staff = np.random.choice()
+            vehicle = np.random.choice()
+            time = np.random.choice(repair_time_to_choose_without_holidays)
+            repair_id.append(repair_id[-1] + 1)
+            repair_time.append(time)
+            part = np.random.choice(fluids_parts,p=fluids_parts_prob)
+            part_id.append(parts_name.index(part))
+            staff_id.append(staff)
+            vehicle_id.append(vehicle)
 
-repair_time_to_choose_with_holidays = pd.bdate_range(start='1/1/2020', end='6/20/2024')
-to_delete_list = ['2020-01-01', '2020-01-06', '2020-4-13', '2020-05-01', '2020-06-11', '2020-11-11', '2020-12-25',
-                '2021-01-01', '2021-01-06', '2021-04-05', '2021-05-03', '2021-06-03', '2021-11-01', '2021-11-11',
-                '2022-01-06', '2022-04-18', '2022-05-03', '2022-06-16', '2022-08-15', '2022-11-01', '2022-11-11', '2022-12-26',
-                '2023-01-06', '2023-04-10', '2023-05-01', '2023-05-03', '2023-06-08', '2023-08-15', '2023-11-01', '2023-11-11', '2023-12-25', '2023-12-26',
-                '2024-01-01', '2024-01-06', '2024-04-01', '2024-05-01', '2024-05-03', '2024-05-19', '2024-05-30']
-repair_time_to_choose_without_holidays = []
-for i in range(len(repair_time_to_choose_with_holidays)):
-    if str(repair_time_to_choose_with_holidays[i].date()) not in to_delete_list:
-        repair_time_to_choose_without_holidays.append(str(repair_time_to_choose_with_holidays[i].date()))
-repair_time = np.random.choice(repair_time_to_choose_without_holidays)
+
 #miejmy 2 pracowników od wymiany opon, 5 od ogólnych napraw, 2 od olejów. Niech wszyscy będą zatrudnieni przed 2020 to będzie łatwo xD
 #jako że przedział czasowy jest spory to nie musimy się zajmować tym, że 1 pracownik będzie pracował nad kilkunastoma rzeczami na raz
+
+for i in range(np.random.randint(0,500)):
+    simulate_repair()
+
+repair_id.pop(0)
+
+
+#repair_payment
+
+payment_date = repair_time #to nie wiem czy ew. nie zmienić
+
+amount = []
+for i in range(repair_id):
+    amount.append(part_id[i]+50)
+
