@@ -26,7 +26,7 @@ mycursor.execute(
                             vehicles;""")
 
 mycursor.execute(
-    """CREATE TABLE address
+    """CREATE TABLE IF NOT EXISTS address
 (
   address_id  INT          NOT NULL AUTO_INCREMENT,
   address     VARCHAR(45)  NULL    ,
@@ -37,11 +37,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE address
-  ADD CONSTRAINT UQ_address_id UNIQUE (address_id);""")
-
-mycursor.execute(
-    """CREATE TABLE city
+    """CREATE TABLE IF NOT EXISTS city
 (
   city_id INT         NOT NULL AUTO_INCREMENT,
   city    VARCHAR(45) NULL    ,
@@ -49,13 +45,9 @@ mycursor.execute(
   PRIMARY KEY (city_id)
 );""")
 
-mycursor.execute(
-    """ALTER TABLE city
-  ADD CONSTRAINT UQ_city_id UNIQUE (city_id);""")
-
 # do poprawy gender
 mycursor.execute(
-    """CREATE TABLE customers
+    """CREATE TABLE IF NOT EXISTS customers
 (
   customer_id INT         NOT NULL AUTO_INCREMENT,
   first_name  VARCHAR(14) NULL    ,
@@ -68,15 +60,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE customers
-  ADD CONSTRAINT UQ_customer_id UNIQUE (customer_id);""")
-
-mycursor.execute(
-    """ALTER TABLE customers
-  ADD CONSTRAINT UQ_phone UNIQUE (phone);""")
-
-mycursor.execute(
-    """CREATE TABLE inventory
+    """CREATE TABLE IF NOT EXISTS inventory
 (
   part_id  INT NOT NULL,
   quantity INT NOT NULL DEFAULT 0,
@@ -84,11 +68,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE inventory
-  ADD CONSTRAINT UQ_part_id UNIQUE (part_id);""")
-
-mycursor.execute(
-    """CREATE TABLE make
+    """CREATE TABLE IF NOT EXISTS make
 (
   make_id INT         NOT NULL AUTO_INCREMENT,
   make    VARCHAR(45) NULL    ,
@@ -96,11 +76,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE make
-  ADD CONSTRAINT UQ_make_id UNIQUE (make_id);""")
-
-mycursor.execute(
-    """CREATE TABLE model
+    """CREATE TABLE IF NOT EXISTS model
 (
   model_id INT         NOT NULL AUTO_INCREMENT,
   model    VARCHAR(45) NULL    ,
@@ -108,11 +84,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE model
-  ADD CONSTRAINT UQ_model_id UNIQUE (model_id);""")
-
-mycursor.execute(
-    """CREATE TABLE parts
+    """CREATE TABLE IF NOT EXISTS parts
 (
   part_id   INT         NOT NULL AUTO_INCREMENT,
   name      VARCHAR(45) NULL    ,
@@ -121,11 +93,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE parts
-  ADD CONSTRAINT UQ_part_id UNIQUE (part_id);""")
-
-mycursor.execute(
-    """CREATE TABLE repair_payment
+    """CREATE TABLE IF NOT EXISTS repair_payment
 (
   repair_id    INT     NOT NULL,
   amount       DECIMAL NULL    ,
@@ -133,13 +101,9 @@ mycursor.execute(
   PRIMARY KEY (repair_id)
 );""")
 
-mycursor.execute(
-    """ALTER TABLE repair_payment
-  ADD CONSTRAINT UQ_repair_id UNIQUE (repair_id);""")
-
 # do poprawy repair time
 mycursor.execute(
-    """CREATE TABLE repairs
+    """CREATE TABLE IF NOT EXISTS repairs
 (
   repair_id   INT NOT NULL AUTO_INCREMENT,
   staff_id    INT NOT NULL,
@@ -150,11 +114,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE repairs
-  ADD CONSTRAINT UQ_repair_id UNIQUE (repair_id);""")
-
-mycursor.execute(
-    """CREATE TABLE salaries
+    """CREATE TABLE IF NOT EXISTS salaries
 (
   staff_id  INT  NOT NULL,
   salary    INT  NULL    ,
@@ -163,13 +123,9 @@ mycursor.execute(
   PRIMARY KEY (staff_id)
 );""")
 
-mycursor.execute(
-    """ALTER TABLE salaries
-  ADD CONSTRAINT UQ_staff_id UNIQUE (staff_id);""")
-
 # do poprawy gender
 mycursor.execute(
-    """CREATE TABLE staff
+    """CREATE TABLE IF NOT EXISTS staff
 (
   staff_id   INT         NOT NULL AUTO_INCREMENT,
   first_name VARCHAR(14) NULL    ,
@@ -183,11 +139,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE staff
-  ADD CONSTRAINT UQ_staff_id UNIQUE (staff_id);""")
-
-mycursor.execute(
-    """CREATE TABLE vehicle_purchace
+    """CREATE TABLE IF NOT EXISTS vehicle_purchace
 (
   vehicle_id    INT     NOT NULL,
   purchace_date DATE    NOT NULL,
@@ -196,11 +148,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE vehicle_purchace
-  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);""")
-
-mycursor.execute(
-    """CREATE TABLE vehicle_sale
+    """CREATE TABLE IF NOT EXISTS vehicle_sale
 (
   vehicle_id INT     NOT NULL,
   sale_date  DATE    NOT NULL,
@@ -209,11 +157,7 @@ mycursor.execute(
 );""")
 
 mycursor.execute(
-    """ALTER TABLE vehicle_sale
-  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);""")
-
-mycursor.execute(
-    """CREATE TABLE vehicles
+    """CREATE TABLE IF NOT EXISTS vehicles
 (
   vehicle_id      INT  NOT NULL AUTO_INCREMENT,
   model_id        INT  NOT NULL,
@@ -222,10 +166,6 @@ mycursor.execute(
   production_year DATE NULL    ,
   PRIMARY KEY (vehicle_id)
 );""")
-
-mycursor.execute(
-    """ALTER TABLE vehicles
-  ADD CONSTRAINT UQ_vehicle_id UNIQUE (vehicle_id);""")
 
 mycursor.execute(
     """ALTER TABLE inventory
