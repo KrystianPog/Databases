@@ -185,7 +185,7 @@ for vehicle_id in vehicles_to_buy:
 
 parts_part_id = []
 parts_part_cost = [60,60,200,100,80,50,50,100,120,200,150,80,80,50,400,140,100,30,50,70,50,50,70]
-parts_name= ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm",  "stabilizer link", 'tie rod', "wheel bearing front", "wheel bearing rear"
+parts_name= ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm",  "stabilizer link", 'tie rod', "wheel bearing front", "wheel bearing rear",
                    "disc front", "disc rear", "pads front", "pads rear", "cables", "caliper",'tire',"brake fluid", 'radiator fluid', 'engine oil', 'gear oil', 'oil filter', 'air filter', 'fuel filter']
 parts_part_type = ["S","S","S","S","S","S","S","S","S","B","B","B","B","B","B","T","F","F","F","F","F","F","F"]
 for i in range(len(parts_part_type)):
@@ -256,13 +256,11 @@ def simulate_repair():
         repair_type = np.random.choice(["S",'T',"B","F"],2, replace=False, p = [0.3,0.2,0.2,0.3])
     else:
         repair_type = np.random.choice(["S",'T',"B","F"],3, replace=False, p = [0.3,0.2,0.2,0.3])
-    repair_type = [repair_type]
-
     if "S" in repair_type:
         prob = np.random.random()
         if prob < 0.15:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             part = np.random.choice(suspension_parts,3,replace=False, p = suspension_parts_prob)
             for i in range(3):
@@ -273,8 +271,8 @@ def simulate_repair():
                 vehicle_id.append(vehicle)
 
         elif prob < 0.35:
-                staff = np.random.choice()
-                vehicle = np.random.choice
+                staff = np.random.choice(np.arange(1,100))
+                vehicle = np.random.choice(np.arange(1,100))
                 time = np.random.choice(repair_time_to_choose_without_holidays)
                 part = np.random.choice(suspension_parts,2,replace=False, p = suspension_parts_prob)
                 for i in range(2):
@@ -289,8 +287,8 @@ def simulate_repair():
             repair_time.append(np.random.choice(repair_time_to_choose_without_holidays))
             part = np.random.choice(suspension_parts,p=suspension_parts_prob)
             part_id.append(parts_name.index(part))
-            staff_id.append(np.random.choice())
-            vehicle_id.append(np.random.choice())
+            staff_id.append(np.random.choice(np.arange(1,100)))
+            vehicle_id.append(np.random.choice(np.arange(1,100)))
 
             
 
@@ -298,8 +296,8 @@ def simulate_repair():
     if "B" in repair_type:
         prob = np.random.random()
         if prob < 0.15:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             part = np.random.choice(brakes_parts,2,replace=False,p=brakes_parts_prob)
             for i in range(2):
@@ -316,8 +314,8 @@ def simulate_repair():
             staff_id.append(staff)
             vehicle_id.append(vehicle)
         else:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
@@ -337,8 +335,8 @@ def simulate_repair():
     if "T" in repair_type:
         prob = np.random.random()
         if prob < 0.8:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             for i in range(4):
                 repair_id.append(repair_id[-1] + 1)
@@ -349,8 +347,8 @@ def simulate_repair():
                 vehicle_id.append(vehicle)
 
         else:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             for i in range(2):
                 repair_id.append(repair_id[-1] + 1)
@@ -362,8 +360,8 @@ def simulate_repair():
     if "F" in repair_type:
         prob = np.random.random()
         if prob < 0.5:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             part = np.random.choice(fluids_parts,2,replace=False,p=fluids_parts_prob)
             for i in range(2):
@@ -373,8 +371,8 @@ def simulate_repair():
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
         else:
-            staff = np.random.choice()
-            vehicle = np.random.choice()
+            staff = np.random.choice(np.arange(1,100))
+            vehicle = np.random.choice(np.arange(1,100))
             time = np.random.choice(repair_time_to_choose_without_holidays)
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
@@ -398,7 +396,7 @@ repair_id.pop(0)
 payment_date = repair_time #to nie wiem czy ew. nie zmienić
 
 amount = []
-for i in range(repair_id):
+for i in range(len(repair_id)):
     amount.append(part_id[i]+50)
 
 con = mysql.connector.connect(
@@ -408,3 +406,11 @@ con = mysql.connector.connect(
     database = "team17"
 )
 
+if(con):
+    print("połączenie udane")
+else:
+    print("połączenie nieudane")
+mycursor = con.cursor()
+
+mycursor.close()
+con.close()
