@@ -1,12 +1,14 @@
 from faker import Faker
+from faker_vehicle import VehicleProvider
 import numpy as np
 import pandas as pd
 import datetime
 
+
 fake = Faker('pl_PL', use_weighting=True)
+fake.add_provider(VehicleProvider)
 
-
-# customers/address/city table
+# staff/address/city table
 address_table = []
 seen_address = {}
 address_id = 0
@@ -15,6 +17,60 @@ city_table = []
 seen_city = {}
 city_id = 0
 
+staff_table = []
+number_of_staff = 0
+
+while number_of_staff < 30:
+    number_of_staff = int(np.random.normal(40,3))
+
+for staf_id in range(1, number_of_staff + 1):
+    gender = np.random.rand()
+
+    if gender <= 0.33:
+        first_name = fake.first_name_female()
+        last_name = fake.last_name_female()
+        gender = "F"
+
+    else:
+        first_name = fake.first_name_male()
+        last_name = fake.last_name_male()
+        gender = "M"
+
+    birth_date = fake.date_of_birth(minimum_age=25, maximum_age=60)
+    hire_date = fake.date_between(start_date=datetime.date(2020, 1, 1))
+
+    fired = np.random.rand()
+    if fired <= 0.1:
+        leave_date = fake.date_between(start_date=hire_date)
+
+    else:
+        leave_date = "NULL"
+
+    address_list = fake.address().split('\n')
+    address = address_list[0]
+
+    city_list = address_list[1].split(" ", 1)
+    postal_code = city_list[0]
+    city = city_list[-1]
+
+    if address not in seen_address.keys():
+        address_id += 1
+        seen_address.update({address: address_id})
+        staff_table.append((staf_id, first_name, last_name, str(birth_date), gender, address_id, str(hire_date), str(leave_date)))
+
+        if city not in seen_city.keys():
+            city_id += 1
+            seen_city.update({city: city_id})
+            address_table.append((address_id, address, city_id, postal_code))
+            city_table.append((city_id, city, 'Poland'))
+
+        else:
+            address_table.append((address_id, address, seen_city[city], postal_code))
+
+    else:
+        staff_table.append((staf_id, first_name, last_name, str(birth_date), gender, seen_address[address], str(hire_date), str(leave_date)))
+
+# customers/address/city table
 customers_table = []
 number_of_customers = 0
 
@@ -58,50 +114,38 @@ for customer_id in range(1, number_of_customers + 1):
         else:
             address_table.append((address_id, address, seen_city[city], postal_code))
 
-# staff/address/city table
-staff_table = []
-number_of_staff = 0
-
-while number_of_staff < 30:
-    number_of_staff = int(np.random.normal(40,3))
-
-for staf_id in range(1, number_of_staff + 1):
-    gender = np.random.rand()
-
-    if gender <= 0.33:
-        first_name = fake.first_name_female()
-        last_name = fake.last_name_female()
-        gender = "F"
-
     else:
-        first_name = fake.first_name_male()
-        last_name = fake.last_name_male()
-        gender = "M"
+        customers_table.append((customer_id, first_name, last_name, birth_date, gender, seen_address[address], phone))
 
-    birth_date = fake.date_of_birth(minimum_age=25, maximum_age=60)
-    hire_date = fake.date_between(start_date=datetime.date(2020, 1, 1))
+# vehicles/make/model table
+vehicles_table = []
 
-    fired = np.random.rand()
-    if fired <= 0.1:
-        leave_date = fake.date_between(start_date=hire_date)
+make_table = []
+seen_make = {}
+make_id = 0
 
-    else:
-        leave_date = "NULL"
+model_table = []
+seen_model = {}
+model_id = 0
 
-    if address not in seen_address.keys():
-        address_id += 1
-        seen_address.update({address: address_id})
-        staff_table.append((staf_id, first_name, last_name, str(birth_date), gender, address_id, str(hire_date), str(leave_date)))
+for vehicle_id in range(1, number_of_customers + 1):
+    vehicle_list = fake.vehicle_year_make_model().split(" ", 2)
 
-        if city not in seen_city.keys():
-            city_id += 1
-            seen_city.update({city: city_id})
-            address_table.append((address_id, address, city_id, postal_code))
-            city_table.append((city_id, city, 'Poland'))
+    production_year = vehicle_list[0]
+    make = vehicle_list[1]
+    model = vehicle_list[-1]
 
-        else:
-            address_table.append((address_id, address, seen_city[city], postal_code))
+    if model not in seen_model.keys():
+        model_id += 1
+        seen_model.update({model: model_id})
+        model_table.append((model_id, model))
 
+    if make not in seen_make.keys():
+        make_id += 1
+        seen_make.update({make: make_id})
+        make_table.append((make_id, make))
+
+    vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], production_year))
 
 #repairs/parts/inventory table
 
