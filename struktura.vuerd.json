@@ -3,8 +3,8 @@
     "version": "2.2.13",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -650,
-    "scrollLeft": 0,
+    "scrollTop": -714,
+    "scrollLeft": -1023,
     "zoomLevel": 0.9,
     "show": {
       "tableComment": true,
@@ -236,7 +236,7 @@
           "active": false,
           "left": 517.5835,
           "top": 235.6378,
-          "zIndex": 8,
+          "zIndex": 182,
           "widthName": 60,
           "widthComment": 60,
           "color": "#F44336"
@@ -322,7 +322,7 @@
           "active": false,
           "left": 10,
           "top": 1039.2498,
-          "zIndex": 9,
+          "zIndex": 185,
           "widthName": 60,
           "widthComment": 60,
           "color": "#AC4CAF"
@@ -454,7 +454,7 @@
           "active": false,
           "left": 1048.1121,
           "top": 836.1663,
-          "zIndex": 3,
+          "zIndex": 147,
           "widthName": 60,
           "widthComment": 60,
           "color": "#009688"
@@ -586,7 +586,7 @@
           "active": false,
           "left": 531.4439,
           "top": 836.8872,
-          "zIndex": 1,
+          "zIndex": 138,
           "widthName": 60,
           "widthComment": 60,
           "color": "#607D8B"
@@ -618,6 +618,29 @@
               "widthName": 60,
               "widthComment": 60,
               "widthDataType": 60,
+              "widthDefault": 60
+            }
+          },
+          {
+            "id": "27fac2a2-4257-4480-8fa0-e7491e832afd",
+            "name": "job_title",
+            "comment": "",
+            "dataType": "VARCHAR(50)",
+            "default": "",
+            "option": {
+              "autoIncrement": false,
+              "primaryKey": false,
+              "unique": false,
+              "notNull": false
+            },
+            "ui": {
+              "active": false,
+              "pk": false,
+              "fk": false,
+              "pfk": false,
+              "widthName": 60,
+              "widthComment": 60,
+              "widthDataType": 87.71875,
               "widthDefault": 60
             }
           },
@@ -693,9 +716,9 @@
         ],
         "ui": {
           "active": false,
-          "left": 533.944,
+          "left": 520.6108,
           "top": 0,
-          "zIndex": 2,
+          "zIndex": 220,
           "widthName": 60,
           "widthComment": 60,
           "color": "#E91E63"
@@ -758,7 +781,7 @@
           "active": false,
           "left": 23.361,
           "top": 1265.3325,
-          "zIndex": 10,
+          "zIndex": 186,
           "widthName": 60,
           "widthComment": 60,
           "color": "#9C27B0"
@@ -821,7 +844,7 @@
           "active": false,
           "left": 1419.6115,
           "top": 1267.5554,
-          "zIndex": 12,
+          "zIndex": 192,
           "widthName": 60,
           "widthComment": 60,
           "color": "#4CAF50"
@@ -884,7 +907,7 @@
           "active": false,
           "left": 683.5546,
           "top": 1258.8044,
-          "zIndex": 11,
+          "zIndex": 190,
           "widthName": 60,
           "widthComment": 60,
           "color": "#8BC34A"
@@ -1062,7 +1085,7 @@
           "active": false,
           "left": 1045.3335,
           "top": 524.4156,
-          "zIndex": 7,
+          "zIndex": 181,
           "widthName": 61.9599609375,
           "widthComment": 60,
           "color": "#B02786"
@@ -1148,7 +1171,7 @@
           "active": false,
           "left": 12.5,
           "top": 672.7597,
-          "zIndex": 4,
+          "zIndex": 153,
           "widthName": 92.3271484375,
           "widthComment": 60,
           "color": "#FFEB3B"
@@ -1234,7 +1257,7 @@
           "active": false,
           "left": 1576.8781,
           "top": 740.8995,
-          "zIndex": 5,
+          "zIndex": 166,
           "widthName": 103.17529296875,
           "widthComment": 60,
           "color": "#FF9800"
@@ -1366,7 +1389,7 @@
           "active": false,
           "left": 1044.9442,
           "top": 267.1094,
-          "zIndex": 14,
+          "zIndex": 210,
           "widthName": 60,
           "widthComment": 60,
           "color": "#673AB7"
@@ -1452,7 +1475,7 @@
           "active": false,
           "left": 1559.6128,
           "top": 287.6938,
-          "zIndex": 13,
+          "zIndex": 196,
           "widthName": 60,
           "widthComment": 60,
           "color": "#2196F3"
@@ -1538,7 +1561,7 @@
           "active": false,
           "left": 1577.3889,
           "top": 951.7489,
-          "zIndex": 6,
+          "zIndex": 168,
           "widthName": 73.54443359375,
           "widthComment": 60,
           "color": "#795548"
@@ -1686,7 +1709,7 @@
       {
         "id": "23760444-5070-468d-8010-5d7e5f4d7b9f",
         "identification": true,
-        "relationshipType": "OneOnly",
+        "relationshipType": "OneN",
         "startRelationshipType": "Dash",
         "start": {
           "tableId": "169c5ba0-fd15-4985-86cb-a3b86e689cfe",
@@ -1702,8 +1725,8 @@
           "columnIds": [
             "804532a7-6bf8-4687-aad8-2bfbe3546843"
           ],
-          "x": 731.209869140625,
-          "y": 151,
+          "x": 731.736044140625,
+          "y": 171.5,
           "direction": "bottom"
         },
         "constraintName": "fk_staff_to_salaries",
