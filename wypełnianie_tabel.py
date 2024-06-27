@@ -140,6 +140,7 @@ for customer_id in range(1, number_of_customers + 1):
 
     else:
         customers_table.append((customer_id, first_name, last_name, birth_date, gender, seen_address[address], phone))
+
 # motorcycles part
 motorcycles = []
 motorcycles.append({"Year": "2023", "Make": "Suzuki", "Model": "GSX-8S", "Category": "Motorcycle"})
@@ -157,6 +158,9 @@ motorcycles.append({"Year": "2017", "Make": "KTM", "Model": "RC 390", "Category"
 motorcycles.append({"Year": "2015", "Make": "Suzuki", "Model": "Gixxer 250", "Category": "Motorcycle"})
 motorcycles.append({"Year": "2017", "Make": "Bajaj", "Model": "Pulsar 150", "Category": "Motorcycle"})
 motorcycles.append({"Year": "2020", "Make": "Yamaha", "Model": "MT-07", "Category": "Motorcycle"})
+
+vehicles.extend(motorcycles)
+
 # vehicles/make/model table
 vehicles_table = []
 vehicle_id = 0
@@ -169,6 +173,8 @@ model_table = []
 seen_model = {}
 model_id = 0
 
+motorcycles_to_buy = []
+
 for customer_id in range(1, number_of_customers + 1):
     number_of_vehicles = np.random.choice([1, 2, 3], p=[0.9, 0.08, 0.02])
 
@@ -179,6 +185,10 @@ for customer_id in range(1, number_of_customers + 1):
         production_year = vehicle_list["Year"]
         make = vehicle_list["Make"]
         model = vehicle_list["Model"]
+
+        for motorcycle in motorcycles:
+            if make in motorcycle.values() and model in motorcycle.values():
+                motorcycles_to_buy.append(vehicle_id)
 
         if model not in seen_model.keys():
             model_id += 1
@@ -193,8 +203,9 @@ for customer_id in range(1, number_of_customers + 1):
         vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], customer_id, production_year))
 
 #vehicle_purchace/vehicle_sale table
-vehicles_to_buy = sorted(np.random.choice(range(1, vehicle_id + 1), vehicle_id // 10, replace=False))
-vehicles_to_repair = [i for i in range(1, vehicle_id + 1) if i not in vehicles_to_buy]
+cars_to_buy = sorted(np.random.choice(range(1, vehicle_id + 1), vehicle_id // 10, replace=False))
+vehicles_to_buy = [id for id in range(1, vehicle_id + 1) if id in cars_to_buy or id in motorcycles_to_buy]
+vehicles_to_repair = [id for id in range(1, vehicle_id + 1) if id not in vehicles_to_buy]
 
 vehicle_purchace_table = []
 vehicle_sale_table = []
@@ -240,7 +251,7 @@ for i in range(len(inventory_part_id)):
 #repairs:
 
 repair_type = ['suspension', 'brake', 'tires', 'fluids']
-suspension_parts = ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm",  "stabilizer link", 'tie rod', "wheel bearing front", "wheel bearing rear"]
+suspension_parts = ['shock absorber front', "shock absorber rear", "spring front", "spring rear", "swingarm", "stabilizer link", "tie rod", "wheel bearing front", "wheel bearing rear"]
 suspension_parts_prob = [0.075, 0.075, 0.075, 0.075, 0.3, 0.05, 0.25, 0.05, 0.05]
 shock_absorber_front_cost = [60, 120]
 shock_absorber_rear_cost = [60, 120]
@@ -294,7 +305,7 @@ def simulate_repair():
             staff = np.random.choice(np.arange(1, number_of_staff + 1))
             vehicle = np.random.choice(vehicles_to_repair)
             time = np.random.choice(repair_time_to_choose_without_holidays)
-            part = np.random.choice(suspension_parts,3,replace=False, p = suspension_parts_prob)
+            part = np.random.choice(suspension_parts, 3, replace=False, p = suspension_parts_prob)
             for i in range(3):
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
