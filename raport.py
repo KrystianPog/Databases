@@ -79,7 +79,8 @@ fig, ax = plt.subplots(figsize=(15,6))
 ax.bar(range(len(df2[0])),df2[1])
 ax.set_xticks(range(len(df2[0])))
 ax.set_xticklabels(df2[0], rotation=45, horizontalalignment='right')
-
+ax.set_ylabel("Liczba napraw")
+ax.set_title("Porównanie liczby napraw w miesiącu od 2020")
 fig.savefig("./img/months_repairs.png")
 
 width = 0.1
@@ -91,9 +92,10 @@ ax.bar(np.arange(12)+0.15,df2[1][36:48],0.15)
 ax.bar(np.arange(len(df2[0])-48)+0.3,df2[1][48:],0.15)
 ax.set_xticks(range(12))
 ax.set_xticklabels(["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"], rotation=45, horizontalalignment='right')
-fig.legend(["2020","2021","2022","2023","2024"])
-
-fig.savefig("./img/months_repairs_gropuped.png")
+fig.legend(["2020","2021","2022","2023","2024"], loc="upper left",bbox_to_anchor=(0.85, 0.85))
+ax.set_ylabel("Liczba napraw")
+ax.set_title("Porównanie liczby napraw w danych miesiącach")
+fig.savefig("./img/months_repairs_grouped.png")
 
 mycursor.execute("""
 SELECT
@@ -167,8 +169,17 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.set_font('DejaVu', '', 20)
   pdf.write(5,"Analiza Napraw")
   pdf.ln(10)
-  pdf.image("./img/piechart_make.png",WIDTH/2 - 50,40,100,100)
+  pdf.set_font('DejaVu', '', 14)
+  pdf.write(5,"Podział na marki samochodu")
+  pdf.image("./img/piechart_make.png",WIDTH/2 - 50,50,100,100)
   pdf.image("./img/tabela1.png", WIDTH/2 - 45, 140, 90,150)
+  """Third Page"""
+  pdf.add_page()
+  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.ln(20)
+  pdf.write(5,"Podział na miesiące")
+  pdf.image("./img/months_repairs.png",WIDTH/2-112.5,50,225,90)
+  pdf.image("./img/months_repairs_grouped.png",WIDTH/2-112.5,150,225,105)
 
   pdf.output(filename, 'F')
 
