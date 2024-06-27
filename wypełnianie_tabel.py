@@ -430,7 +430,7 @@ for i in range(len(parts_name)):
     mycursor.execute("""INSERT INTO inventory (part_id, quantity) VALUES (%s, %s)""", (inventory_part_id[i],inventory_quantity[i]))
 
 #for i in range(len(repair_id)):
-#    mycursor.execute("""INSERT INTO repaires (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""", (repair_id[i],staff_id[i],vehicle_id[i],part_id[i],repair_time[i]))
+#    mycursor.execute("""INSERT INTO repairs (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""", (repair_id[i],staff_id[i],vehicle_id[i],part_id[i],repair_time[i]))
 
 for i in range(len(repair_id)):
     mycursor.execute("""INSERT INTO repair_payment (repair_id, amount, payment_date) VALUES (%s, %s, %s)""", (repair_id[i], amount[i], payment_date[i]))
