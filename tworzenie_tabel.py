@@ -10,27 +10,26 @@ con = mysql.connector.connect(
 mycursor = con.cursor()
 
 mycursor.execute(
-    """DROP TABLE IF EXISTS address, 
-                            city,
-                            customers,
-                            inventory,
-                            make,
-                            model,
-                            parts,
+    """DROP TABLE IF EXISTS inventory, 
                             repair_payment,
-                            repairs,
                             salaries,
-                            staff,
                             vehicle_purchace,
                             vehicle_sale,
-                            vehicles;""")
+                            repairs,
+                            parts,
+                            vehicles,
+                            make,
+                            model,
+                            customers,
+                            staff,
+                            address,
+                            city;""")
 
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS address
 (
   address_id  INT          NOT NULL AUTO_INCREMENT,
   address     VARCHAR(45)  NULL    ,
-  district    VARCHAR(20)  NULL    ,
   city_id     INT          NOT NULL,
   postal_code VARCHAR(10)  NULL    ,
   PRIMARY KEY (address_id)
@@ -53,18 +52,19 @@ mycursor.execute(
   first_name  VARCHAR(14) NULL    ,
   last_name   VARCHAR(16) NULL    ,
   birth_date  DATE        NULL    ,
-  gender      INT         NOT NULL,
+  gender      CHAR        NOT NULL,
   address_id  INT         NOT NULL,
-  phone       VARCHAR(10)     NULL    ,
+  phone       VARCHAR(20) NULL    ,
   PRIMARY KEY (customer_id)
 );""")
 
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS inventory
 (
-  part_id  INT NOT NULL,
-  quantity INT NOT NULL DEFAULT 0,
-  PRIMARY KEY (part_id)
+  inventory_id INT NOT NULL AUTO_INCREMENT, 
+  part_id      INT NOT NULL,
+  quantity     INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (inventory_id)
 );""")
 
 mycursor.execute(
@@ -95,8 +95,8 @@ mycursor.execute(
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS repair_payment
 (
-  payment_id    INT     NOT NULL,
-  repair_id INT NOT NULL,
+  payment_id   INT     NOT NULL,
+  repair_id    INT     NOT NULL,
   amount       DECIMAL NULL    ,
   payment_date DATE    NULL    ,
   PRIMARY KEY (payment_id)
@@ -132,7 +132,7 @@ mycursor.execute(
   first_name VARCHAR(14) NULL    ,
   last_name  VARCHAR(16) NULL    ,
   birth_date DATE        NULL    ,
-  gender     INT         NOT NULL,
+  gender     CHAR         NOT NULL,
   address_id INT         NOT NULL,
   hire_date  DATE        NOT NULL,
   leave_date DATE        NULL    ,
@@ -164,7 +164,7 @@ mycursor.execute(
   model_id        INT  NOT NULL,
   make_id         INT  NOT NULL,
   customer_id     INT  NOT NULL,
-  production_year DATE NULL    ,
+  production_year VARCHAR(4) NULL    ,
   PRIMARY KEY (vehicle_id)
 );""")
 
