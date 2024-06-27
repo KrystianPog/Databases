@@ -106,22 +106,23 @@ mycursor.execute(
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS repairs
 (
-  repair_id   INT NOT NULL AUTO_INCREMENT,
-  staff_id    INT NOT NULL,
-  vehicle_id  INT NOT NULL,
-  part_id     INT NOT NULL,
-  repair_time DATE    NULL    ,
+  repair_id   INT  NOT NULL AUTO_INCREMENT,
+  staff_id    INT  NOT NULL,
+  vehicle_id  INT  NOT NULL,
+  part_id     INT  NOT NULL,
+  repair_time DATE NULL    ,
   PRIMARY KEY (repair_id)
 );""")
 
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS salaries
 (
+  salary_id INT  NOT NULL AUTO_INCREMENT,
   staff_id  INT  NOT NULL,
   salary    INT  NULL    ,
   from_date DATE NULL    ,
   to_date   DATE NULL    ,
-  PRIMARY KEY (staff_id)
+  PRIMARY KEY (salary_id)
 );""")
 
 # do poprawy gender
