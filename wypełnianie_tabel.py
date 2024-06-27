@@ -424,7 +424,7 @@ mycursor.execute("""DELETE FROM city""")
 
 
 con.commit()
-print(staff_table[1])
+
 for i in range(len(parts_name)):
     mycursor.execute("""INSERT INTO parts (part_id, name, part_cost) VALUES (%s, %s, %s)""", (int(parts_part_id[i]), str(parts_name[i]), int(parts_part_cost[i])))
 con.commit()
@@ -467,30 +467,23 @@ for i in range(len(staff_table)):
     
 
 # for i in range(len(repair_id)):
-    # mycursor.execute("""INSERT INTO repairs (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""", (int(repair_id[i]),int(staff_id[i]),int(vehicle_id[i]),int(part_id[i]),str(repair_time[i])))
+#     mycursor.execute("""INSERT INTO repairs (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""", (int(repair_id[i]),int(staff_id[i]),int(vehicle_id[i]),int(part_id[i]),str(repair_time[i])))
 
-#for i in range(len(repair_id)):
-#    mycursor.execute("""INSERT INTO repair_payment (repair_id, amount, payment_date) VALUES (%s, %s, %s)""", (repair_id[i], amount[i], payment_date[i]))
-#for i in range(len(staff_table)):
-#    mycursor.execute("""INSERT INTO staff (staff_id, first_name, last_name, birth_date, gender, address_id,hire_date,leave_date) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
-#    (staff_table[i][0], staff_table[i][1], staff_table[i][2], staff_table[i][3], staff_table[i][4], staff_table[i][5], staff_table[i][6], staff_table[i][7]))
+# for i in range(len(repair_id)):
+#    mycursor.execute("""INSERT INTO repair_payment (payment_id,repair_id, amount, payment_date) VALUES (%s, %s, %s)""", (int(repair_id[i]),int(repair_id[i]), int(amount[i]), str(payment_date[i])))
+
     
-#salaries address city table
-#for i in range(len(salaries_table)):
-#    mycursor.execute("""INSERT INTO salaries (staff_id, salary, from_date, to_date) VALUES (%s, %s, %s)""", (salaries_table[i][0], salaries_table[i][1], salaries_table[i][2]))
+for i in range(len(salaries_table)):
+    mycursor.execute("""INSERT INTO salaries (staff_id, salary, from_date, to_date) VALUES (%s, %s, %s, %s)""", (int(salaries_table[i][0]),int(salaries_table[i][1]), str(salaries_table[i][2]),None if str(salaries_table[i][3])=="NULL" else str(salaries_table[i][3])))
     
 
-# for i in range(len(vehicles_table)):
-    # mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year) VALUES (%s, %s, %s, %s, %s)""",
-                    #  (vehicles_table[i][0],vehicles_table[i][1],vehicles_table[i][2],vehicles_table[i][3],vehicles_table[i][4]))
+for i in range(len(vehicle_purchace_table)):
+    mycursor.execute("""INSERT INTO vehicle_purchace (vehicle_id, purchace_date, price) VALUES (%s, %s, %s)""",
+                     (int(vehicle_purchace_table[i][0]),str(vehicle_purchace_table[i][1]),int(vehicle_purchace_table[i][2])))
     
-# for i in range(len(vehicle_purchace_table)):
-    # mycursor.execute("""INSERT INTO vehicle_purchase (vehicle_id, purchase_date, price) VALUES (%s, %s, %s)""",
-                    #  (vehicle_purchace_table[i][0],vehicle_purchace_table[i][1],vehicle_purchace_table[i][2]))
-    
-# for i in range(len(vehicle_sale_table)):
-    # mycursor.execute("""INSERT INTO vehicle_sale (vehicle_id, sale_date, price) VALUES (%s,%s,%s)""",
-                    #  (vehicle_sale_table[i][0],vehicle_sale_table[i][1],vehicle_sale_table[i][2]))
+for i in range(len(vehicle_sale_table)):
+    mycursor.execute("""INSERT INTO vehicle_sale (vehicle_id, sale_date, price) VALUES (%s,%s,%s)""",
+                     (int(vehicle_sale_table[i][0]),str(vehicle_sale_table[i][1]),int(vehicle_sale_table[i][2])))
     
 
 con.commit() 

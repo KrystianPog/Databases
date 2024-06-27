@@ -110,7 +110,7 @@ mycursor.execute(
   staff_id    INT NOT NULL,
   vehicle_id  INT NOT NULL,
   part_id     INT NOT NULL,
-  repair_time INT    NULL    ,
+  repair_time DATE    NULL    ,
   PRIMARY KEY (repair_id)
 );""")
 
