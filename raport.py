@@ -122,6 +122,80 @@ result = mycursor.fetchall()
 
 df3 = pd.DataFrame(result)
 
+fig, ax = plt.subplots(figsize=(20,5))
+ax.axis('tight')
+ax.axis('off')
+the_table = ax.table(cellText=df3.values,
+                    rowLabels=df3.index + 1,
+                    colLabels=["Id", "Zarobek", "Marka", "Model", "Rok produkcji","Data sprzedaży"],
+                    rowColours=['lightblue']*len(df3),
+                    colColours=['lightblue']*len(df3.columns),
+                    loc='center',
+                    colWidths=[0.05,0.1,0.1,0.3,0.1,0.1])
+fig.savefig("./img/tabela2.png")
+
+mycursor.execute("""
+SELECT
+    AVG(vehicle_sale.price - vehicle_purchace.price) as revenue,
+    make
+FROM
+    vehicle_sale
+LEFT JOIN
+    vehicle_purchace USING(vehicle_id)
+JOIN
+    vehicles USING(vehicle_id)
+JOIN
+    make USING(make_id)
+GROUP BY make
+ORDER BY revenue DESC, make;
+""")
+result = mycursor.fetchall()
+df4 = pd.DataFrame(result)
+
+fig, ax = plt.subplots(figsize=(12,12))
+
+ax.bar(range(len(df4[1])),df4[0])
+ax.set_xticks(range(len(df4[1])))
+ax.set_xticklabels(df4[1], rotation=90, horizontalalignment='center')
+ax.set_ylabel("Zysk ze sprzdaży")
+ax.set_title("Średni zysk ze sprzedaży z podziałem na marki")
+fig.savefig("./img/make_revenue.png")
+
+mycursor.execute("""
+SELECT
+    SUM(vehicle_sale.price - vehicle_purchace.price),
+    COUNT(vehicle_sale.vehicle_id),
+    MAX(vehicle_sale.price),
+    MIN(vehicle_sale.price)
+FROM
+    vehicle_sale
+LEFT JOIN
+    vehicle_purchace USING(vehicle_id);
+""")
+result = pd.DataFrame(mycursor.fetchall())
+total_revenue = result[0][0]
+nb_sales = result[1][0]
+max_sale = result[2][0]
+min_sale = result[3][0]
+
+mycursor.execute("""
+SELECT
+    repairs.staff_id,
+    COUNT(repairs.staff_id) as nb_repairs, 
+    CONCAT(staff.first_name," ", staff.last_name)
+FROM
+    repairs
+LEFT JOIN
+    staff USING(staff_id)
+GROUP BY
+    repairs.staff_id
+ORDER BY nb_repairs DESC;          
+""")
+
+result = mycursor.fetchall()
+df5 = pd.DataFrame(result)
+
+
 mycursor.close()
 con.close()
 
@@ -180,6 +254,26 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,"Podział na miesiące")
   pdf.image("./img/months_repairs.png",WIDTH/2-112.5,50,225,90)
   pdf.image("./img/months_repairs_grouped.png",WIDTH/2-112.5,150,225,105)
+
+  pdf.add_page()
+  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.ln(20)
+  pdf.set_font('DejaVu', '', 20)
+  pdf.write(5,"Analiza sprzedaży")
+  pdf.ln(10)
+  pdf.set_font('DejaVu', '', 14)
+  pdf.write(5,"10 samochodów z największym zyskiem na sprzedaży, w przypadku takiego samego zarobku są posortowane od najwnowych sprzedaży.")
+  pdf.image("./img/tabela2.png",WIDTH/2-155,55,300,75)
+  pdf.ln(80)
+  pdf.write(5,f"Łączny zarobek ze sprzedaży wyniósł: {total_revenue}")
+  pdf.ln(10)
+  pdf.write(5,f"Łącznie sprzedaży: {nb_sales}")
+  pdf.ln(10)
+  pdf.write(5,f"Najdroższa sprzedaż: {max_sale}")
+  pdf.ln(10)
+  pdf.write(5,f"Najtańsza sprzedaż: {min_sale}")
+  pdf.image("./img/make_revenue.png",WIDTH/2-75,160,130,130)
+
 
   pdf.output(filename, 'F')
 

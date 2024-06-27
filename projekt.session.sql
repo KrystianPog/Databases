@@ -1,10 +1,6 @@
 SELECT
-    vehicle_sale.vehicle_id,
-    vehicle_sale.price - vehicle_purchace.price as revenue,
-    make,
-    model,
-    production_year,
-    sale_date
+    SUM(vehicle_sale.price - vehicle_purchace.price) as revenue,
+    make
 FROM
     vehicle_sale
 LEFT JOIN
@@ -12,7 +8,6 @@ LEFT JOIN
 JOIN
     vehicles USING(vehicle_id)
 JOIN
-    model USING(model_id)
-JOIN
     make USING(make_id)
-ORDER BY revenue DESC, sale_date DESC;
+GROUP BY make
+ORDER BY revenue DESC;

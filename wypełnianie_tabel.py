@@ -212,14 +212,14 @@ vehicle_sale_table = []
 
 for vehicle_id in vehicles_to_buy:
     purchace_date = fake.date_between(start_date=datetime.date(2020, 1, 1))
-    price = np.random.choice(range(10_000, 250_000, 1_000))
+    price = np.random.choice(range(10_000, 500_000, 1_000))
     vehicle_purchace_table.append((vehicle_id, str(purchace_date), price))
 
     sale = np.random.rand()
 
     if sale <= 0.9:
         sale_date = fake.date_between(start_date=purchace_date)
-        price += np.random.choice(range(-1_500, 10_000, 500))
+        price += np.random.choice(range(-1_500, 20_000, 100))
         vehicle_sale_table.append((vehicle_id, sale_date, price))
 
 #repairs/parts/inventory table
