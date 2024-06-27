@@ -282,7 +282,7 @@ def simulate_repair():
             for i in range(3):
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
-                part_id.append(parts_name.index(part[i]))
+                part_id.append(parts_name.index(part[i])+1)
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
 
@@ -294,7 +294,7 @@ def simulate_repair():
                 for i in range(2):
                     repair_id.append(repair_id[-1] + 1)
                     repair_time.append(time)
-                    part_id.append(parts_name.index(part[i]))
+                    part_id.append(parts_name.index(part[i])+1)
                     staff_id.append(staff)
                     vehicle_id.append(vehicle)
 
@@ -302,7 +302,7 @@ def simulate_repair():
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(np.random.choice(repair_time_to_choose_without_holidays))
             part = np.random.choice(suspension_parts,p=suspension_parts_prob)
-            part_id.append(parts_name.index(part))
+            part_id.append(parts_name.index(part)+1)
             staff_id.append(np.random.choice(np.arange(1, number_of_staff + 1)))
             vehicle_id.append(np.random.choice(vehicles_to_repair))
 
@@ -319,14 +319,14 @@ def simulate_repair():
             for i in range(2):
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
-                part_id.append(parts_name.index(part[i]))
+                part_id.append(parts_name.index(part[i])+1)
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
 
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
             part = "brake fluid"
-            part_id.append(parts_name.index(part))
+            part_id.append(parts_name.index(part)+1)
             staff_id.append(staff)
             vehicle_id.append(vehicle)
         else:
@@ -336,14 +336,14 @@ def simulate_repair():
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
             part = np.random.choice(brakes_parts,p=brakes_parts_prob)
-            part_id.append(parts_name.index(part))
+            part_id.append(parts_name.index(part)+1)
             staff_id.append(staff)
             vehicle_id.append(vehicle)
 
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
             part = "brake fluid"
-            part_id.append(parts_name.index(part))
+            part_id.append(parts_name.index(part)+1)
             staff_id.append(staff)
             vehicle_id.append(vehicle)
             
@@ -358,7 +358,7 @@ def simulate_repair():
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
                 part = "tire"
-                part_id.append(parts_name.index(part))
+                part_id.append(parts_name.index(part)+1)
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
 
@@ -370,7 +370,7 @@ def simulate_repair():
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
                 part = "tire"
-                part_id.append(parts_name.index(part))
+                part_id.append(parts_name.index(part)+1)
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
     if "F" in repair_type:
@@ -383,7 +383,7 @@ def simulate_repair():
             for i in range(2):
                 repair_id.append(repair_id[-1] + 1)
                 repair_time.append(time)
-                part_id.append(parts_name.index(part[i]))
+                part_id.append(parts_name.index(part[i])+1)
                 staff_id.append(staff)
                 vehicle_id.append(vehicle)
         else:
@@ -393,7 +393,7 @@ def simulate_repair():
             repair_id.append(repair_id[-1] + 1)
             repair_time.append(time)
             part = np.random.choice(fluids_parts,p=fluids_parts_prob)
-            part_id.append(parts_name.index(part))
+            part_id.append(parts_name.index(part)+1)
             staff_id.append(staff)
             vehicle_id.append(vehicle)
 
@@ -413,8 +413,9 @@ payment_date = repair_time #to nie wiem czy ew. nie zmienić
 
 amount = []
 for i in range(len(repair_id)):
-    amount.append(parts_part_cost[part_id[i]]+50)
-
+    amount.append(parts_part_cost[part_id[i]-1]+50)
+print("wygenerowano")
+print(part_id)
 con = mysql.connector.connect(
     host = "giniewicz.it",
     user = "team17",
@@ -440,76 +441,78 @@ mycursor.execute("""DELETE FROM address""")
 mycursor.execute("""DELETE FROM city""")
 con.commit()
 
-
+print("Wyczyszczono tabele")
 for i in range(len(parts_name)):
     mycursor.execute("""INSERT INTO parts (part_id, name, part_cost) VALUES (%s, %s, %s)""",
                      (int(parts_part_id[i]), str(parts_name[i]), int(parts_part_cost[i])))
 con.commit()
-
+print("parts")
 for i in range(len(parts_name)):
     mycursor.execute("""INSERT INTO inventory (part_id, quantity) VALUES (%s, %s)""",
                      (int(inventory_part_id[i]), int(inventory_quantity[i])))
 con.commit()
-
+print("inventory")
 for i in range(len(make_table)):
     mycursor.execute("""INSERT INTO make (make_id, make) VALUES (%s, %s)""",
                      (int(make_table[i][0]), str(make_table[i][1])))
 con.commit()
-
+print("make")
 for i in range(len(city_table)):
    mycursor.execute("""INSERT INTO city (city_id, city, country) VALUES (%s, %s, %s)""",
                     (int(city_table[i][0]), str(city_table[i][1]), str(city_table[i][2])))
 con.commit()
-
+print("city")
 for i in range(len(model_table)):
     mycursor.execute("""INSERT INTO model (model_id, model) VALUES (%s, %s)""",
                      (int(model_table[i][0]), str(model_table[i][1])))
 con.commit()
-
+print("model")
 for i in range(len(address_table)):
    mycursor.execute("""INSERT INTO address (address_id, address, city_id, postal_code) VALUES (%s, %s, %s, %s)""", 
                     (int(address_table[i][0]), str(address_table[i][1]), int(address_table[i][2]), str(address_table[i][3])))
 con.commit()
-
+print("address")
 for i in range(len(customers_table)):
     mycursor.execute("""INSERT INTO customers (customer_id, first_name, last_name, birth_date, gender, address_id, phone) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
                      (int(customers_table[i][0]), str(customers_table[i][1]), str(customers_table[i][2]), str(customers_table[i][3]), str(customers_table[i][4]), int(customers_table[i][5]), str(customers_table[i][6])))
 con.commit()
-
+print("customers")
 for i in range(len(vehicles_table)):
     mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year) VALUES (%s, %s, %s, %s, %s)""",
                      (int(vehicles_table[i][0]), int(vehicles_table[i][1]), int(vehicles_table[i][2]), int(vehicles_table[i][3]), str(vehicles_table[i][4])))
 con.commit()
-
+print("vechicles")
 for i in range(len(staff_table)):
    mycursor.execute("""INSERT INTO staff (staff_id, first_name, last_name, birth_date, gender, address_id,hire_date,leave_date) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
                     (int(staff_table[i][0]), str(staff_table[i][1]), str(staff_table[i][2]), str(staff_table[i][3]), str(staff_table[i][4]), int(staff_table[i][5]), str(staff_table[i][6]), None if str(staff_table[i][7])=="NULL" else str(staff_table[i][7])))
 con.commit()
-
+print("staff")
 for i in range(len(repair_id)):
     mycursor.execute("""INSERT INTO repairs (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""",
                      (int(repair_id[i]), int(staff_id[i]), int(vehicle_id[i]), int(part_id[i]), str(repair_time[i])))
 con.commit()
-
+print("repairs")
 for i in range(len(repair_id)):
-    mycursor.execute("""INSERT INTO repair_payment (payment_id,repair_id, amount, payment_date) VALUES (%s, %s, %s)""",
+    mycursor.execute("""INSERT INTO repair_payment (payment_id,repair_id, amount, payment_date) VALUES (%s, %s, %s, %s)""",
                      (int(repair_id[i]), int(repair_id[i]), int(amount[i]), str(payment_date[i])))
 con.commit()
-    
+print("payment")
 for i in range(len(salaries_table)):
     mycursor.execute("""INSERT INTO salaries (staff_id, salary, from_date, to_date) VALUES (%s, %s, %s, %s)""",
                      (int(salaries_table[i][0]), int(salaries_table[i][1]), str(salaries_table[i][2]), None if str(salaries_table[i][3]) == "NULL" else str(salaries_table[i][3])))
 con.commit()
-
+print("salaries")
 for i in range(len(vehicle_purchace_table)):
     mycursor.execute("""INSERT INTO vehicle_purchace (vehicle_id, purchace_date, price) VALUES (%s, %s, %s)""",
                      (int(vehicle_purchace_table[i][0]), str(vehicle_purchace_table[i][1]), int(vehicle_purchace_table[i][2])))
 con.commit()
-
+print("purchase")
 for i in range(len(vehicle_sale_table)):
     mycursor.execute("""INSERT INTO vehicle_sale (vehicle_id, sale_date, price) VALUES (%s,%s,%s)""",
                      (int(vehicle_sale_table[i][0]), str(vehicle_sale_table[i][1]), int(vehicle_sale_table[i][2])))
 con.commit()
+print("sale")
 
 mycursor.close()
 con.close()
+print("finished")

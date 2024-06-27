@@ -1,14 +1,3 @@
-DROP TABLE IF EXISTS address, 
-                            city,
-                            customers,
-                            inventory,
-                            make,
-                            model,
-                            parts,
-                            repair_payment,
-                            repairs,
-                            salaries,
-                            staff,
-                            vehicle_purchace,
-                            vehicle_sale,
-                            vehicles;
+SHOW FULL processlist;
+
+KILL 6048;
