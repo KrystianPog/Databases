@@ -161,11 +161,12 @@ mycursor.execute(
 mycursor.execute(
     """CREATE TABLE IF NOT EXISTS vehicles
 (
-  vehicle_id      INT  NOT NULL AUTO_INCREMENT,
-  model_id        INT  NOT NULL,
-  make_id         INT  NOT NULL,
-  customer_id     INT  NOT NULL,
-  production_year VARCHAR(4) NULL    ,
+  vehicle_id      INT         NOT NULL AUTO_INCREMENT,
+  model_id        INT         NOT NULL,
+  make_id         INT         NOT NULL,
+  category        VARCHAR(10) NOT NULL,
+  customer_id     INT         NOT NULL,
+  production_year VARCHAR(4)  NULL    ,
   PRIMARY KEY (vehicle_id)
 );""")
 

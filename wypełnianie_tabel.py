@@ -185,10 +185,10 @@ for customer_id in range(1, number_of_customers + 1):
         production_year = vehicle_list["Year"]
         make = vehicle_list["Make"]
         model = vehicle_list["Model"]
+        category = vehicle_list["Category"]
 
-        for motorcycle in motorcycles:
-            if make in motorcycle.values() and model in motorcycle.values():
-                motorcycles_to_buy.append(vehicle_id)
+        if category == "Motorcycle":
+            motorcycles_to_buy.append(vehicle_id)
 
         if model not in seen_model.keys():
             model_id += 1
@@ -506,7 +506,7 @@ con.commit()
 print("customers")
 for i in range(len(vehicles_table)):
     mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year) VALUES (%s, %s, %s, %s, %s)""",
-                     (int(vehicles_table[i][0]), int(vehicles_table[i][1]), int(vehicles_table[i][2]), int(vehicles_table[i][3]), str(vehicles_table[i][4])))
+                     (int(vehicles_table[i][0]), int(vehicles_table[i][1]), int(vehicles_table[i][2]), str(vehicles_table[i][3]), int(vehicles_table[i][4]), str(vehicles_table[i][5])))
 con.commit()
 print("vechicles")
 for i in range(len(staff_table)):
