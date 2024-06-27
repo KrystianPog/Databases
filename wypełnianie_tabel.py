@@ -407,24 +407,24 @@ con = mysql.connector.connect(
 
 mycursor = con.cursor()
 
-mycursor.execute("""DELETE FROM address""")
-mycursor.execute("""DELETE FROM city""")
-mycursor.execute("""DELETE FROM customers""")
 mycursor.execute("""DELETE FROM inventory""")
-mycursor.execute("""DELETE FROM make""")
-mycursor.execute("""DELETE FROM model""")
-mycursor.execute("""DELETE FROM parts""")
-mycursor.execute("""DELETE FROM repairs""")
 mycursor.execute("""DELETE FROM repair_payment""")
 mycursor.execute("""DELETE FROM salaries""")
-mycursor.execute("""DELETE FROM staff""")
-mycursor.execute("""DELETE FROM vehicles""")
 mycursor.execute("""DELETE FROM vehicle_purchace""")
 mycursor.execute("""DELETE FROM vehicle_sale""")
+mycursor.execute("""DELETE FROM repairs""")
+mycursor.execute("""DELETE FROM parts""")
+mycursor.execute("""DELETE FROM vehicles""")
+mycursor.execute("""DELETE FROM make""")
+mycursor.execute("""DELETE FROM model""")
+mycursor.execute("""DELETE FROM customers""")
+mycursor.execute("""DELETE FROM staff""")
+mycursor.execute("""DELETE FROM address""")
+mycursor.execute("""DELETE FROM city""")
 
 
 con.commit()
-
+print(staff_table[1])
 for i in range(len(parts_name)):
     mycursor.execute("""INSERT INTO parts (part_id, name, part_cost) VALUES (%s, %s, %s)""", (int(parts_part_id[i]), str(parts_name[i]), int(parts_part_cost[i])))
 con.commit()
@@ -460,6 +460,11 @@ for i in range(len(vehicles_table)):
     mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year) VALUES (%s, %s, %s, %s, %s)""",
                     (int(vehicles_table[i][0]),int(vehicles_table[i][1]),int(vehicles_table[i][2]),int(vehicles_table[i][3]),str(vehicles_table[i][4])))
 con.commit()   
+
+for i in range(len(staff_table)):
+   mycursor.execute("""INSERT INTO staff (staff_id, first_name, last_name, birth_date, gender, address_id,hire_date,leave_date) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+   (int(staff_table[i][0]), str(staff_table[i][1]), str(staff_table[i][2]), str(staff_table[i][3]), str(staff_table[i][4]), int(staff_table[i][5]), str(staff_table[i][6]), None if str(staff_table[i][7])=="NULL" else str(staff_table[i][7])))
+    
 
 # for i in range(len(repair_id)):
     # mycursor.execute("""INSERT INTO repairs (repair_id, staff_id, vehicle_id, part_id, repair_time) VALUES (%s,%s,%s,%s,%s)""", (int(repair_id[i]),int(staff_id[i]),int(vehicle_id[i]),int(part_id[i]),str(repair_time[i])))
