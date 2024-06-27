@@ -54,7 +54,7 @@ mycursor.execute(
   birth_date  DATE        NULL    ,
   gender      CHAR        NOT NULL,
   address_id  INT         NOT NULL,
-  phone       VARCHAR(20) NULL    ,
+  phone       VARCHAR(10) NULL    ,
   PRIMARY KEY (customer_id)
 );""")
 
