@@ -125,7 +125,23 @@ for customer_id in range(1, number_of_customers + 1):
 
     else:
         customers_table.append((customer_id, first_name, last_name, birth_date, gender, seen_address[address], phone))
-
+# motorcycles part
+motorcycles = []
+motorcycles.append({"Year": "2023", "Make": "Suzuki", "Model": "GSX-8S", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2010", "Make": "Honda", "Model": "Super Club", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2015", "Make": "Honda", "Model": "Super Club", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2019", "Make": "Honda", "Model": "SH 150i", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2016", "Make": "Kawasaki", "Model": "W800 Street", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2018", "Make": "Kawasaki", "Model": "KLX 300R", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2015", "Make": "Kawasaki", "Model": "KLX 300R", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2020", "Make": "Yamaha", "Model": "YZ450FX", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2005", "Make": "Yamaha", "Model": "WR250F", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2018", "Make": "Honda", "Model": "CRF1100L Africa Twin", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2021", "Make": "KTM", "Model": "125 Duke", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2017", "Make": "KTM", "Model": "RC 390", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2015", "Make": "Suzuki", "Model": "Gixxer 250", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2017", "Make": "Bajaj", "Model": "Pulsar 150", "Category": "Motorcycle"})
+motorcycles.append({"Year": "2020", "Make": "Yamaha", "Model": "MT-07", "Category": "Motorcycle"})
 # vehicles/make/model table
 vehicles_table = []
 vehicle_id = 0
