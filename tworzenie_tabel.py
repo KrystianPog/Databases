@@ -54,7 +54,7 @@ mycursor.execute(
   birth_date  DATE        NULL    ,
   gender      CHAR        NOT NULL,
   address_id  INT         NOT NULL,
-  phone       VARCHAR(10) NULL    ,
+  phone       VARCHAR(16) NULL    ,
   PRIMARY KEY (customer_id)
 );""")
 
@@ -164,7 +164,7 @@ mycursor.execute(
   vehicle_id      INT         NOT NULL AUTO_INCREMENT,
   model_id        INT         NOT NULL,
   make_id         INT         NOT NULL,
-  category        VARCHAR(10) NOT NULL,
+  category        VARCHAR(45) NOT NULL,
   customer_id     INT         NOT NULL,
   production_year VARCHAR(4)  NULL    ,
   PRIMARY KEY (vehicle_id)

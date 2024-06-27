@@ -200,7 +200,7 @@ for customer_id in range(1, number_of_customers + 1):
             seen_make.update({make: make_id})
             make_table.append((make_id, make))
 
-        vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], customer_id, production_year))
+        vehicles_table.append((vehicle_id, seen_model[model], seen_make[make], customer_id, production_year, category))
 
 #vehicle_purchace/vehicle_sale table
 cars_to_buy = sorted(np.random.choice(range(1, vehicle_id + 1), vehicle_id // 10, replace=False))
@@ -442,7 +442,7 @@ amount = []
 for i in range(len(repair_id)):
     amount.append(parts_part_cost[part_id[i]-1]+50)
 print("wygenerowano")
-print(part_id)
+print(vehicles_table[1])
 con = mysql.connector.connect(
     host = "giniewicz.it",
     user = "team17",
@@ -505,7 +505,7 @@ for i in range(len(customers_table)):
 con.commit()
 print("customers")
 for i in range(len(vehicles_table)):
-    mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year) VALUES (%s, %s, %s, %s, %s)""",
+    mycursor.execute("""INSERT INTO vehicles (vehicle_id, model_id, make_id, customer_id, production_year, category) VALUES (%s, %s, %s, %s, %s, %s)""",
                      (int(vehicles_table[i][0]), int(vehicles_table[i][1]), int(vehicles_table[i][2]), str(vehicles_table[i][3]), int(vehicles_table[i][4]), str(vehicles_table[i][5])))
 con.commit()
 print("vechicles")
