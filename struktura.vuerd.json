@@ -1,11 +1,11 @@
 {
   "canvas": {
-    "version": "2.2.13",
+    "version": "2.2.11",
     "width": 2000,
     "height": 2000,
-    "scrollTop": -599.9010000000001,
-    "scrollLeft": -491,
-    "zoomLevel": 1,
+    "scrollTop": -585,
+    "scrollLeft": 0,
+    "zoomLevel": 0.8,
     "show": {
       "tableComment": true,
       "columnComment": true,
@@ -19,7 +19,7 @@
     },
     "database": "MySQL",
     "databaseName": "",
-    "canvasType": "ERD",
+    "canvasType": "@vuerd/builtin-sql-ddl",
     "language": "GraphQL",
     "tableCase": "pascalCase",
     "columnCase": "camelCase",
@@ -43,7 +43,6 @@
   "table": {
     "tables": [
       {
-        "id": "169c5ba0-fd15-4985-86cb-a3b86e689cfe",
         "name": "staff",
         "comment": "",
         "columns": [
@@ -89,7 +88,7 @@
               "pfk": false,
               "widthName": 62.68994140625,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -112,7 +111,7 @@
               "pfk": false,
               "widthName": 61.97900390625,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -241,10 +240,10 @@
           "widthComment": 60,
           "color": "#F44336"
         },
-        "visible": true
+        "visible": true,
+        "id": "169c5ba0-fd15-4985-86cb-a3b86e689cfe"
       },
       {
-        "id": "14109006-4433-43fc-86cd-b123d06b5199",
         "name": "parts",
         "comment": "",
         "columns": [
@@ -290,7 +289,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -327,10 +326,10 @@
           "widthComment": 60,
           "color": "#AC4CAF"
         },
-        "visible": true
+        "visible": true,
+        "id": "14109006-4433-43fc-86cd-b123d06b5199"
       },
       {
-        "id": "7cee26e3-a4c3-4808-8af6-7b4c0e080f2e",
         "name": "vehicles",
         "comment": "",
         "columns": [
@@ -459,10 +458,10 @@
           "widthComment": 60,
           "color": "#009688"
         },
-        "visible": true
+        "visible": true,
+        "id": "7cee26e3-a4c3-4808-8af6-7b4c0e080f2e"
       },
       {
-        "id": "e6a3c9c8-1607-46c1-98b2-37f97239a055",
         "name": "repairs",
         "comment": "",
         "columns": [
@@ -591,10 +590,10 @@
           "widthComment": 60,
           "color": "#607D8B"
         },
-        "visible": true
+        "visible": true,
+        "id": "e6a3c9c8-1607-46c1-98b2-37f97239a055"
       },
       {
-        "id": "02c73809-cf25-4ce2-90a9-dd7b3b24ccab",
         "name": "salaries",
         "comment": "",
         "columns": [
@@ -700,10 +699,10 @@
           "widthComment": 60,
           "color": "#E91E63"
         },
-        "visible": true
+        "visible": true,
+        "id": "02c73809-cf25-4ce2-90a9-dd7b3b24ccab"
       },
       {
-        "id": "0fe8e8b0-5e5b-40e6-9b6b-a860c53152f1",
         "name": "inventory",
         "comment": "",
         "columns": [
@@ -763,10 +762,10 @@
           "widthComment": 60,
           "color": "#9C27B0"
         },
-        "visible": true
+        "visible": true,
+        "id": "0fe8e8b0-5e5b-40e6-9b6b-a860c53152f1"
       },
       {
-        "id": "f2e6bd0d-bd6b-43ac-9377-b78c27145ac4",
         "name": "make",
         "comment": "",
         "columns": [
@@ -812,7 +811,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           }
@@ -826,10 +825,10 @@
           "widthComment": 60,
           "color": "#4CAF50"
         },
-        "visible": true
+        "visible": true,
+        "id": "f2e6bd0d-bd6b-43ac-9377-b78c27145ac4"
       },
       {
-        "id": "41fa2423-4c76-4e78-aee1-881916a39e42",
         "name": "model",
         "comment": "",
         "columns": [
@@ -875,7 +874,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           }
@@ -889,10 +888,10 @@
           "widthComment": 60,
           "color": "#8BC34A"
         },
-        "visible": true
+        "visible": true,
+        "id": "41fa2423-4c76-4e78-aee1-881916a39e42"
       },
       {
-        "id": "810b1718-3fa9-4a06-831b-079a47578be3",
         "name": "customers",
         "comment": "",
         "columns": [
@@ -938,7 +937,7 @@
               "pfk": false,
               "widthName": 62.68994140625,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -961,7 +960,7 @@
               "pfk": false,
               "widthName": 61.97900390625,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -1053,7 +1052,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           }
@@ -1067,10 +1066,10 @@
           "widthComment": 60,
           "color": "#B02786"
         },
-        "visible": true
+        "visible": true,
+        "id": "810b1718-3fa9-4a06-831b-079a47578be3"
       },
       {
-        "id": "44d1a3e2-2949-4690-aefa-783e6a5ce95e",
         "name": "repair_payment",
         "comment": "",
         "columns": [
@@ -1153,10 +1152,10 @@
           "widthComment": 60,
           "color": "#FFEB3B"
         },
-        "visible": true
+        "visible": true,
+        "id": "44d1a3e2-2949-4690-aefa-783e6a5ce95e"
       },
       {
-        "id": "3498f618-20f5-4df6-9f62-445af7ccebb3",
         "name": "vehicle_purchace",
         "comment": "",
         "columns": [
@@ -1239,10 +1238,10 @@
           "widthComment": 60,
           "color": "#FF9800"
         },
-        "visible": true
+        "visible": true,
+        "id": "3498f618-20f5-4df6-9f62-445af7ccebb3"
       },
       {
-        "id": "d0c831eb-22fb-4d6d-b670-abaf89d91486",
         "name": "address",
         "comment": "",
         "columns": [
@@ -1288,7 +1287,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -1311,7 +1310,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -1357,7 +1356,7 @@
               "pfk": false,
               "widthName": 72.10986328125,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           }
@@ -1371,10 +1370,10 @@
           "widthComment": 60,
           "color": "#673AB7"
         },
-        "visible": true
+        "visible": true,
+        "id": "d0c831eb-22fb-4d6d-b670-abaf89d91486"
       },
       {
-        "id": "896f319c-24b1-41fb-87d6-2a4348e3daa5",
         "name": "city",
         "comment": "",
         "columns": [
@@ -1420,7 +1419,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           },
@@ -1443,7 +1442,7 @@
               "pfk": false,
               "widthName": 60,
               "widthComment": 60,
-              "widthDataType": 87.71875,
+              "widthDataType": 87.72509765625,
               "widthDefault": 60
             }
           }
@@ -1457,10 +1456,10 @@
           "widthComment": 60,
           "color": "#2196F3"
         },
-        "visible": true
+        "visible": true,
+        "id": "896f319c-24b1-41fb-87d6-2a4348e3daa5"
       },
       {
-        "id": "ac5ff208-267b-41ac-8a40-dee63c8f3c5c",
         "name": "vehicle_sale",
         "comment": "",
         "columns": [
@@ -1543,7 +1542,8 @@
           "widthComment": 60,
           "color": "#795548"
         },
-        "visible": true
+        "visible": true,
+        "id": "ac5ff208-267b-41ac-8a40-dee63c8f3c5c"
       }
     ],
     "indexes": []
@@ -1554,7 +1554,6 @@
   "relationship": {
     "relationships": [
       {
-        "id": "cf468068-0f0e-4ab4-9e49-3d9cd4f3c453",
         "identification": true,
         "relationshipType": "OneOnly",
         "startRelationshipType": "Dash",
@@ -1563,7 +1562,7 @@
           "columnIds": [
             "02fb15db-a2d1-4cee-8e9d-4df0da036356"
           ],
-          "x": 220.859375,
+          "x": 220.862548828125,
           "y": 1169.7498,
           "direction": "bottom"
         },
@@ -1577,10 +1576,10 @@
           "direction": "top"
         },
         "constraintName": "fk_parts_to_inventory",
-        "visible": true
+        "visible": true,
+        "id": "cf468068-0f0e-4ab4-9e49-3d9cd4f3c453"
       },
       {
-        "id": "63b4caea-3382-4c11-b070-30c5185e4948",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1589,7 +1588,7 @@
           "columnIds": [
             "8a3f1a8e-142c-4f5a-a8b2-47b1fb203b36"
           ],
-          "x": 1105.27335,
+          "x": 1105.27969765625,
           "y": 1313.8044,
           "direction": "right"
         },
@@ -1603,10 +1602,10 @@
           "direction": "bottom"
         },
         "constraintName": "fk_model_to_vehicles",
-        "visible": true
+        "visible": true,
+        "id": "63b4caea-3382-4c11-b070-30c5185e4948"
       },
       {
-        "id": "cfeb4d7e-f710-4b58-8378-2ea030491ad5",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1629,10 +1628,10 @@
           "direction": "bottom"
         },
         "constraintName": "fk_make_to_vehicles",
-        "visible": true
+        "visible": true,
+        "id": "cfeb4d7e-f710-4b58-8378-2ea030491ad5"
       },
       {
-        "id": "bb72a666-8755-4502-9f6c-e9685320b86f",
         "identification": false,
         "relationshipType": "ZeroN",
         "startRelationshipType": "Dash",
@@ -1655,19 +1654,19 @@
           "direction": "right"
         },
         "constraintName": "fk_vehicles_to_repairs",
-        "visible": true
+        "visible": true,
+        "id": "bb72a666-8755-4502-9f6c-e9685320b86f"
       },
       {
-        "id": "0ed731cc-0d31-4ae9-a919-d8fd8dc42f3d",
         "identification": false,
-        "relationshipType": "OneN",
+        "relationshipType": "ZeroN",
         "startRelationshipType": "Dash",
         "start": {
           "tableId": "14109006-4433-43fc-86cd-b123d06b5199",
           "columnIds": [
             "02fb15db-a2d1-4cee-8e9d-4df0da036356"
           ],
-          "x": 431.71875,
+          "x": 431.72509765625,
           "y": 1104.4998,
           "direction": "right"
         },
@@ -1677,14 +1676,14 @@
             "f4827cec-7b2e-4244-906b-83428ad3b1d3"
           ],
           "x": 531.4439,
-          "y": 965.5122,
+          "y": 879.7622,
           "direction": "left"
         },
         "constraintName": "fk_parts_to_repairs",
-        "visible": true
+        "visible": true,
+        "id": "0ed731cc-0d31-4ae9-a919-d8fd8dc42f3d"
       },
       {
-        "id": "23760444-5070-468d-8010-5d7e5f4d7b9f",
         "identification": true,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1693,7 +1692,7 @@
           "columnIds": [
             "472680c1-4d5b-460d-be66-5ec377cbc9e6"
           ],
-          "x": 731.247806640625,
+          "x": 731.25098046875,
           "y": 235.6378,
           "direction": "top"
         },
@@ -1707,10 +1706,10 @@
           "direction": "bottom"
         },
         "constraintName": "fk_staff_to_salaries",
-        "visible": true
+        "visible": true,
+        "id": "23760444-5070-468d-8010-5d7e5f4d7b9f"
       },
       {
-        "id": "9616a62c-6b7c-49de-8adc-c94655d3dcb5",
         "identification": false,
         "relationshipType": "OneOnly",
         "startRelationshipType": "Dash",
@@ -1719,7 +1718,7 @@
           "columnIds": [
             "472680c1-4d5b-460d-be66-5ec377cbc9e6"
           ],
-          "x": 731.247806640625,
+          "x": 731.25098046875,
           "y": 468.63779999999997,
           "direction": "bottom"
         },
@@ -1733,10 +1732,10 @@
           "direction": "top"
         },
         "constraintName": "fk_staff_to_repairs",
-        "visible": true
+        "visible": true,
+        "id": "9616a62c-6b7c-49de-8adc-c94655d3dcb5"
       },
       {
-        "id": "6a400361-df3b-4d7a-8b3d-e33d8cdf8457",
         "identification": true,
         "relationshipType": "ZeroOne",
         "startRelationshipType": "Dash",
@@ -1746,7 +1745,7 @@
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
           "x": 1477.34012734375,
-          "y": 879.0413,
+          "y": 964.7913,
           "direction": "right"
         },
         "end": {
@@ -1759,10 +1758,10 @@
           "direction": "left"
         },
         "constraintName": "fk_vehicles_to_purchace",
-        "visible": true
+        "visible": true,
+        "id": "6a400361-df3b-4d7a-8b3d-e33d8cdf8457"
       },
       {
-        "id": "2fae35a2-3dba-4ce7-895a-dc7994d0881f",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1780,15 +1779,15 @@
           "columnIds": [
             "946e9ae2-c384-4e50-abbc-424f4e757aa5"
           ],
-          "x": 1478.77281328125,
+          "x": 1478.7791609375,
           "y": 352.8594,
           "direction": "right"
         },
         "constraintName": "fk_city_to_adress",
-        "visible": true
+        "visible": true,
+        "id": "2fae35a2-3dba-4ce7-895a-dc7994d0881f"
       },
       {
-        "id": "9af3b219-2418-4825-bd00-f86fb0d69679",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1797,7 +1796,7 @@
           "columnIds": [
             "7935a1f1-523e-415b-a472-e971051be4a4"
           ],
-          "x": 1261.858506640625,
+          "x": 1261.86168046875,
           "y": 438.6094,
           "direction": "bottom"
         },
@@ -1806,15 +1805,15 @@
           "columnIds": [
             "80762f7b-71d8-49d8-abe3-6fef76d8f032"
           ],
-          "x": 1262.596927734375,
+          "x": 1262.6001015625,
           "y": 524.4156,
           "direction": "top"
         },
         "constraintName": "fk_adress_to_customers",
-        "visible": true
+        "visible": true,
+        "id": "9af3b219-2418-4825-bd00-f86fb0d69679"
       },
       {
-        "id": "ff1351e9-ede3-4f1b-9756-114adbbb09d2",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1832,15 +1831,15 @@
           "columnIds": [
             "2698ce4e-b879-4b5a-a652-1f506c898b44"
           ],
-          "x": 944.91211328125,
+          "x": 944.9184609375,
           "y": 352.13779999999997,
           "direction": "right"
         },
         "constraintName": "fk_adress_to_staff",
-        "visible": true
+        "visible": true,
+        "id": "ff1351e9-ede3-4f1b-9756-114adbbb09d2"
       },
       {
-        "id": "fb61fbdf-6939-4ef8-9327-1a399b59089c",
         "identification": true,
         "relationshipType": "ZeroOne",
         "startRelationshipType": "Dash",
@@ -1850,7 +1849,7 @@
             "40de1ce5-8a13-442b-ae25-7d6b1e3a653a"
           ],
           "x": 1477.34012734375,
-          "y": 964.7913,
+          "y": 879.0413,
           "direction": "right"
         },
         "end": {
@@ -1863,10 +1862,10 @@
           "direction": "left"
         },
         "constraintName": "fk_vehicles_to_sale",
-        "visible": true
+        "visible": true,
+        "id": "fb61fbdf-6939-4ef8-9327-1a399b59089c"
       },
       {
-        "id": "f585bb9c-3239-4bbe-8bba-b8527aba6e2e",
         "identification": false,
         "relationshipType": "OneN",
         "startRelationshipType": "Dash",
@@ -1875,7 +1874,7 @@
           "columnIds": [
             "ad6c78b2-c769-4119-a2fa-db8bc2adc898"
           ],
-          "x": 1262.596927734375,
+          "x": 1262.6001015625,
           "y": 736.9156,
           "direction": "bottom"
         },
@@ -1889,10 +1888,10 @@
           "direction": "top"
         },
         "constraintName": "fk_customers_to_vehicles",
-        "visible": true
+        "visible": true,
+        "id": "f585bb9c-3239-4bbe-8bba-b8527aba6e2e"
       },
       {
-        "id": "84bf0391-d3b7-4070-85b5-af0b0ff493ad",
         "identification": true,
         "relationshipType": "OneOnly",
         "startRelationshipType": "Dash",
@@ -1902,7 +1901,7 @@
             "5df21bea-47e1-42e9-a37a-4f1fb221f3ff"
           ],
           "x": 531.4439,
-          "y": 879.7622,
+          "y": 965.5122,
           "direction": "left"
         },
         "end": {
@@ -1915,7 +1914,8 @@
           "direction": "right"
         },
         "constraintName": "fk_repairs_to_repair_payment",
-        "visible": true
+        "visible": true,
+        "id": "84bf0391-d3b7-4070-85b5-af0b0ff493ad"
       }
     ]
   }
