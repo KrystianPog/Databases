@@ -185,7 +185,7 @@ SELECT
     CONCAT(staff.first_name," ", staff.last_name)
 FROM
     repairs
-LEFT JOIN
+RIGHT JOIN
     staff USING(staff_id)
 GROUP BY
     repairs.staff_id
@@ -195,6 +195,32 @@ ORDER BY nb_repairs DESC;
 result = mycursor.fetchall()
 df5 = pd.DataFrame(result)
 
+fig, ax = plt.subplots(figsize=(6,10))
+ax.axis('tight')
+ax.axis('off')
+the_table = ax.table(cellText=df5.values,
+                    rowLabels=df5.index + 1,
+                    colLabels=["Id pracownika", "Liczba napraw", "Imię i Nazwisko"],
+                    rowColours=['lightblue']*len(df5),
+                    colColours=['lightblue']*len(df5.columns),
+                    loc='center')
+fig.savefig("./img/tabela3.png")
+
+mycursor.execute("""
+SELECT
+    gender,
+    COUNT(gender)
+FROM
+    staff
+GROUP BY gender;          
+""")
+result = mycursor.fetchall()
+df6 = pd.DataFrame(result)
+
+fig, ax = plt.subplots(figsize=(6,6))
+ax.pie(df6[1], labels=df6[0],autopct='%1.1f%%')
+ax.set_title("Podział pracowników ze względu na płeć")
+fig.savefig("./img/piechart_gender.png")
 
 mycursor.close()
 con.close()
@@ -254,7 +280,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,"Podział na miesiące")
   pdf.image("./img/months_repairs.png",WIDTH/2-112.5,50,225,90)
   pdf.image("./img/months_repairs_grouped.png",WIDTH/2-112.5,150,225,105)
-
+  """Fourth Page"""
   pdf.add_page()
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
@@ -273,7 +299,14 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.ln(10)
   pdf.write(5,f"Najtańsza sprzedaż: {min_sale}")
   pdf.image("./img/make_revenue.png",WIDTH/2-75,160,130,130)
-
+  """Fifth Page"""
+  pdf.add_page()
+  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.ln(20)
+  pdf.set_font('DejaVu', '', 20)
+  pdf.write(5,"Analiza pracowników")
+  pdf.image("./img/tabela3.png", WIDTH/2 - 45, 40, 90,150)
+  pdf.image("./img/piechart_gender.png",WIDTH/2 - 50,180,100,100)
 
   pdf.output(filename, 'F')
 
