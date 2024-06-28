@@ -313,9 +313,11 @@ def create_analytics_report(day, filename="report.pdf"):
 
   ''' First Page '''
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   create_title(day, pdf)
   ''' Second Page '''
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
@@ -327,6 +329,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/tabela1.png", WIDTH/2 - 45, 140, 90,150)
   """Third Page"""
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.write(5,"Podział na miesiące")
@@ -334,6 +337,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/months_repairs_grouped.png",WIDTH/2-112.5,150,225,105)
   """Fourth Page"""
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.write(5,"Podział na części")
@@ -343,6 +347,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,f"Łączne przychody: {sum(payment[1])} zł")
   """Fifth Page"""
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
@@ -362,6 +367,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/make_revenue.png",WIDTH/2-75,160,130,130)
   """Sixth Page"""
   pdf.add_page()
+  pdf.image("Background.jpeg",0,0)
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
