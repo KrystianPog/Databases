@@ -285,7 +285,7 @@ HEIGHT = 297
 def create_title(day, pdf):
   pdf.set_font('Arial', '', 24)  
   pdf.ln(60)
-  pdf.image("car.png",5, -10, WIDTH/2.5)
+  pdf.image("./img/car.png",5, -10, WIDTH/2.5)
   pdf.write(5, f"Pimp My Wheels Raport")
   pdf.ln(10)
   pdf.set_font('Arial', '', 16)
@@ -317,7 +317,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/Background.png",0,0)
   ''' Second Page '''
   pdf.add_page()
-  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.image("./img/car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
   pdf.write(5,"Analiza Napraw")
@@ -329,7 +329,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/Background.png",0,0)
   """Third Page"""
   pdf.add_page()
-  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.image("./img/car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.write(5,"Podział na miesiące")
   pdf.image("./img/months_repairs.png",WIDTH/2-112.5,50,225,90)
@@ -337,7 +337,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/Background.png",0,0)
   """Fourth Page"""
   pdf.add_page()
-  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.image("./img/car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.write(5,"Podział na części")
   pdf.image("./img/tabela_parts.png", WIDTH/2 - 60, 40, 120,120)
@@ -347,7 +347,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/Background.png",0,0)
   """Fifth Page"""
   pdf.add_page()
-  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.image("./img/car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
   pdf.write(5,"Analiza sprzedaży")
@@ -367,7 +367,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/Background.png",0,0)
   """Sixth Page"""
   pdf.add_page()
-  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.image("./img/car.png",5, -20, WIDTH/4)
   pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
   pdf.write(5,"Analiza pracowników")
