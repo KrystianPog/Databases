@@ -353,7 +353,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,"Analiza sprzedaży")
   pdf.ln(10)
   pdf.set_font('DejaVu', '', 14)
-  pdf.write(5,"10 samochodów z największym zyskiem ze sprzedaży, w przypadku takiego samego zarobku są posortowane od nych sprzedaży.")
+  pdf.write(5,"10 samochodów z największym zyskiem ze sprzedaży, w przypadku takiego samego zarobku są posortowane od najnowszych sprzedaży.")
   pdf.image("./img/tabela2.png",WIDTH/2-155,55,300,75)
   pdf.ln(80)
   pdf.write(5,f"Łączny zarobek ze sprzedaży wyniósł: {total_revenue} zł")
@@ -374,7 +374,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.image("./img/tabela3.png", WIDTH/2 - 45, 40, 90,150)
   pdf.image("./img/piechart_gender.png",WIDTH/2 - 50,180,100,100)
   pdf.image("./img/Background.png",0,0)
-  
+
   pdf.output(filename, 'F')
 
 if __name__ == '__main__':
