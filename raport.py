@@ -20,7 +20,7 @@ mycursor.execute("""
 SELECT 
     m.make,
     COUNT(v.vehicle_id) AS vehicle_count,
-    COUNT(v.vehicle_id) * 100.0 / (SELECT COUNT(*) FROM repairs) AS percentage
+    ROUND(COUNT(v.vehicle_id) * 100.0 / (SELECT COUNT(*) FROM repairs),2) AS percentage
 FROM 
     repairs r
 LEFT JOIN 
@@ -353,7 +353,7 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,"Analiza sprzedaży")
   pdf.ln(10)
   pdf.set_font('DejaVu', '', 14)
-  pdf.write(5,"10 samochodów z największym zyskiem na sprzedaży, w przypadku takiego samego zarobku są posortowane od najwnowych sprzedaży.")
+  pdf.write(5,"10 samochodów z największym zyskiem ze sprzedaży, w przypadku takiego samego zarobku są posortowane od nych sprzedaży.")
   pdf.image("./img/tabela2.png",WIDTH/2-155,55,300,75)
   pdf.ln(80)
   pdf.write(5,f"Łączny zarobek ze sprzedaży wyniósł: {total_revenue} zł")
