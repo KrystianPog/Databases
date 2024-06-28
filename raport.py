@@ -99,6 +99,58 @@ fig.savefig("./img/months_repairs_grouped.png")
 
 mycursor.execute("""
 SELECT
+    parts.name,
+    COUNT(repairs.part_id) as used_parts,
+    SUM(amount)
+FROM
+    repairs
+JOIN
+    parts USING(part_id)
+JOIN
+    repair_payment USING(repair_id)
+GROUP BY repairs.part_id
+ORDER BY used_parts DESC;
+""")
+result = mycursor.fetchall()
+
+parts = pd.DataFrame(result)
+
+fig, ax = plt.subplots(figsize=(6,6))
+ax.axis('tight')
+ax.axis('off')
+the_table = ax.table(cellText=parts.values,
+                    rowLabels=parts.index + 1,
+                    colLabels=["Część", "Liczba napraw", "Suma przychodów"],
+                    rowColours=['lightblue']*len(parts),
+                    colColours=['lightblue']*len(parts.columns),
+                    loc='center')
+fig.savefig("./img/tabela_parts.png")
+
+mycursor.execute("""
+SELECT
+    DATE_FORMAT(repair_time, '%Y-%m') AS repair_month,
+    SUM(amount)
+FROM
+    repairs
+JOIN
+    repair_payment USING (repair_id)
+GROUP BY
+    DATE_FORMAT(repair_time, '%Y-%m');
+""")
+result = mycursor.fetchall()
+
+payment = pd.DataFrame(result)
+fig, ax = plt.subplots(figsize=(15,6))
+
+ax.bar(range(len(payment[0])),payment[1])
+ax.set_xticks(range(len(payment[0])))
+ax.set_xticklabels(payment[0], rotation=45, horizontalalignment='right')
+ax.set_ylabel("Łączny przychód")
+ax.set_title("Miesięczne przychody od 2020")
+fig.savefig("./img/months_payment.png")
+
+mycursor.execute("""
+SELECT
     vehicle_sale.vehicle_id,
     vehicle_sale.price - vehicle_purchace.price as revenue,
     make,
@@ -284,6 +336,15 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.add_page()
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
+  pdf.write(5,"Podział na części")
+  pdf.image("./img/tabela_parts.png", WIDTH/2 - 60, 40, 120,120)
+  pdf.image("./img/months_payment.png",WIDTH/2-112.5,150,225,90)
+  pdf.ln(120)
+  pdf.write(5,f"Łączne przychody: {sum(payment[1])} zł")
+  """Fifth Page"""
+  pdf.add_page()
+  pdf.image("car.png",5, -20, WIDTH/4)
+  pdf.ln(20)
   pdf.set_font('DejaVu', '', 20)
   pdf.write(5,"Analiza sprzedaży")
   pdf.ln(10)
@@ -291,15 +352,15 @@ def create_analytics_report(day, filename="report.pdf"):
   pdf.write(5,"10 samochodów z największym zyskiem na sprzedaży, w przypadku takiego samego zarobku są posortowane od najwnowych sprzedaży.")
   pdf.image("./img/tabela2.png",WIDTH/2-155,55,300,75)
   pdf.ln(80)
-  pdf.write(5,f"Łączny zarobek ze sprzedaży wyniósł: {total_revenue}")
+  pdf.write(5,f"Łączny zarobek ze sprzedaży wyniósł: {total_revenue} zł")
   pdf.ln(10)
   pdf.write(5,f"Łącznie sprzedaży: {nb_sales}")
   pdf.ln(10)
-  pdf.write(5,f"Najdroższa sprzedaż: {max_sale}")
+  pdf.write(5,f"Najdroższa sprzedaż: {max_sale} zł")
   pdf.ln(10)
-  pdf.write(5,f"Najtańsza sprzedaż: {min_sale}")
+  pdf.write(5,f"Najtańsza sprzedaż: {min_sale} zł")
   pdf.image("./img/make_revenue.png",WIDTH/2-75,160,130,130)
-  """Fifth Page"""
+  """Sixth Page"""
   pdf.add_page()
   pdf.image("car.png",5, -20, WIDTH/4)
   pdf.ln(20)
