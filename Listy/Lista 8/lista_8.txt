@@ -1,0 +1,85 @@
+-- zadanie 1
+SELECT staff_id, first_name, last_name, email, address, phone
+FROM staff
+INNER JOIN address
+USING(address_id);
+
+-- zadanie 2
+SELECT city, country
+FROM city
+INNER JOIN country
+USING(country_id);
+
+-- zadanie 3
+SELECT address, city, country
+FROM address
+INNER JOIN city
+USING(city_id) 
+INNER JOIN country
+USING(country_id);
+
+-- zadanie 4
+SELECT staff_id, first_name, last_name, email, phone, address.address, city.city, country.country
+FROM staff
+INNER JOIN address
+USING(address_id)
+INNER JOIN city
+USING(city_id) 
+INNER JOIN country
+USING(country_id);
+
+-- zadanie 5
+SELECT store.store_id, rental.staff_id, COUNT(rental.rental_id)
+FROM rental
+INNER JOIN inventory
+USING(inventory_id)
+INNER JOIN store
+ON(store.store_id = inventory.store_id)
+GROUP BY store.store_id, rental.staff_id;
+
+-- zadanie 6
+SELECT actor.first_name, actor.last_name, GROUP_CONCAT(film.title)
+FROM actor
+INNER JOIN film_actor
+USING(actor_id)
+INNER JOIN film
+USING(film_id)
+GROUP BY actor.actor_id;
+
+-- zadanie 7
+SELECT film.title, GROUP_CONCAT(CONCAT(actor.first_name, ' ', actor.last_name))
+FROM actor
+INNER JOIN film_actor
+USING(actor_id)
+INNER JOIN film
+USING(film_id)
+WHERE INSTR(title, 'EGG')
+GROUP BY film.title;
+
+-- zadanie 8
+SELECT customer.first_name, customer.last_name, customer.email, address.phone, address.address, city.city, country.country, staff.first_name, staff.last_name
+FROM customer
+INNER JOIN address
+USING(address_id)
+INNER JOIN city
+USING(city_id) 
+INNER JOIN country
+USING(country_id)
+INNER JOIN store
+USING(store_id)
+INNER JOIN staff
+ON(store.manager_staff_id = staff.staff_id)
+WHERE customer.first_name = 'ALAN' AND customer.last_name = 'KAHN';
+
+-- zadanie 9
+SELECT rental.rental_date, film.title, rental.return_date, payment.amount, payment.payment_date
+FROM customer
+INNER JOIN rental
+USING(customer_id)
+INNER JOIN inventory
+USING(inventory_id)
+INNER JOIN film
+USING(film_id)
+INNER JOIN payment
+USING(rental_id)
+WHERE customer.first_name = 'ALAN' AND customer.last_name = 'KAHN';

@@ -1,0 +1,29 @@
+-- zadanie 1
+SELECT OrderID AS 'numer zamówienia', ROUND(SUM(UnitPrice*Quantity), 2) AS 'kwota', SUM(Quantity) AS 'ilość'
+FROM `Order Details`
+GROUP BY OrderID
+ORDER BY kwota DESC
+LIMIT 1;
+
+
+-- zadanie 2
+SELECT COUNT(DISTINCT CustomerID) AS 'ilość klientów którzy złożyli więcej niż 20 zamówień'
+FROM Orders
+WHERE CustomerID IN
+(SELECT CustomerID
+FROM Orders
+GROUP BY CustomerID
+HAVING COUNT(DISTINCT OrderID) > 20);
+
+
+-- zadanie 3
+SELECT CONCAT(ROUND(SUM(Discontinued)/COUNT(Discontinued) * 100), '%') AS 'procent produktów nie w sprzedaży'
+FROM Products;
+
+
+-- zadanie 4
+SELECT Country, SUM(ContactName LIKE '%a %' = '1') / COUNT(CustomerID) AS 'odsetek'
+FROM Customers
+GROUP BY Country
+ORDER BY odsetek DESC, Country
+LIMIT 5;

@@ -1,0 +1,30 @@
+-- zadanie 1
+SET profiling = 1;
+
+SELECT e1.emp_no, s1.salary - s2.salary AS `podwyżka`
+FROM employees.employees AS e1
+JOIN employees.salaries AS s1
+ON (e1.emp_no = s1.emp_no AND s1.to_date >= CURRENT_DATE())
+JOIN employees.salaries AS s2
+ON (e1.emp_no = s2.emp_no AND s2.from_date = e1.hire_date)
+ORDER BY podwyżka DESC, e1.hire_date DESC
+LIMIT 10;
+
+SHOW PROFILES;
+SET profiling = 0;
+
+SELECT * FROM employees.employees
+ORDER BY hire_date DESC
+
+-- zadanie 2
+SET profiling = 1;
+
+SELECT CONCAT_WS(',', GROUP_CONCAT(e1.emp_no ORDER BY s1.salary - s2.salary LIMIT 10), GROUP_CONCAT(e1.emp_no ORDER BY s1.salary - s2.salary DESC LIMIT 10))
+FROM employees.employees AS e1
+JOIN employees.salaries AS s1
+ON (e1.emp_no = s1.emp_no AND s1.to_date >= CURRENT_DATE())
+JOIN employees.salaries AS s2
+ON (e1.emp_no = s2.emp_no AND s2.from_date = e1.hire_date);
+
+SHOW PROFILES;
+SET profiling = 0;

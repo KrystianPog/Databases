@@ -1,0 +1,104 @@
+1
+SELECT MIN(last_update), MAX(last_update) FROM actor
+
+
+2
+SELECT MIN(release_year) from film; 
+SELECT title FROM film WHERE release_year = 2006; 
+SELECT MAX(release_year) from film; 
+SELECT title FROM film WHERE release_year = 2006;
+
+
+3
+SELECT * FROM address WHERE address2 IS NULL;
+SELECT * FROM address WHERE address2 ='';
+
+
+4
+SELECT title FROM film ORDER BY title DESC LIMIT 6,1;
+
+
+5
+SELECT COUNT(title) from film WHERE description LIKE "% SUMO %" AND descripton LIKE "% SUMO"
+SELECT COUNT(title) from film WHERE description LIKE "% SUMO %" OR descripton LIKE "% SUMO"
+
+
+6
+SELECT COUNT(*) FROM film WHERE description LIKE '% SUMO %' OR description LIKE '% FIGHT %'
+
+
+7
+SELECT COUNT(DESCRIPTION) FROM film WHERE description LIKE '%dog%';
+SELECT COUNT(DESCRIPTION) FROM film WHERE description LIKE '%cat%';
+SELECT title FROM film WHERE description LIKE '%dog%' and description LIKE '%cat%';
+
+
+8
+SELECT title FROM film WHERE (description LIKE '% CAT %' OR description LIKE '% DOG %') AND (rating LIKE 'PG' OR rating like 'G');
+
+
+9
+SELECT MAX(length) FROM film WHERE (description LIKE '% CAT %' OR description LIKE '% DOG %') AND (rating LIKE 'PG' OR rating like 'G') AND special_features NOT LIKE 'Deleted Scenes';
+SELECT title FROM film WHERE (description LIKE '% CAT %' OR description LIKE '% DOG %') AND (rating LIKE 'PG' OR rating like 'G') AND special_features NOT LIKE 'Deleted Scenes' AND length = 185;
+
+
+10
+SELECT film_id FROM film WHERE (description LIKE '% CAT %' OR description LIKE '% DOG %') AND (rating LIKE 'PG' OR rating like 'G') AND special_features NOT LIKE 'Deleted Scenes' AND length = 185;
+SELECT COUNT(film_id) FROM inventory WHERE film_id = 182;
+SELECT store_id FROM inventory WHERE film_id = 182;
+
+
+11
+SELECT inventory_id FROM inventory WHERE film_id = 182;
+SELECT customer_id FROM rental WHERE inventory_id = 832 OR inventory_id = 833;
+SELECT first_name, last_name FROM customer WHERE customer_id = 470 OR customer_id = 337 OR customer_id = 430 OR customer_id = 256 OR customer_id = 325 OR customer_id = 102 OR customer_id = 259;
+
+
+12
+SELECT COUNT(active) FROM customer WHERE customer_id = 470 OR customer_id = 337 OR customer_id = 430 OR customer_id = 256 OR customer_id = 325 OR customer_id = 102 OR customer_id = 259;
+
+
+13
+SELECT address_id FROM customer WHERE (customer_id = 470 OR customer_id = 337 OR customer_id = 430 OR customer_id = 256 OR customer_id = 325 OR customer_id = 102 OR customer_id = 259) AND active=1;
+SELECT phone FROM address WHERE address_id = 106 OR address_id = 261 OR address_id = 264 OR address_id = 330 OR address_id = 342 OR address_id = 435 OR address_id = 475;
+
+
+14
+SELECT actor_id FROM actor WHERE first_name = 'PENELOPE';
+SELECT COUNT(film_id) FROM film_actor WHERE actor_id = 1;
+SELECT COUNT(film_id) FROM film_actor WHERE actor_id = 54;
+SELECT COUNT(film_id) FROM film_actor WHERE actor_id = 104;
+SELECT COUNT(film_id) FROM film_actor WHERE actor_id = 120;
+SELECT first_name, last_name FROM actor WHERE actor_id = 104;
+
+
+15
+SELECT SUM(amount) FROM payment WHERE staff_id = 1;
+SELECT SUM(amount) FROM payment WHERE staff_id = 2;
+SELECT first_name, last_name FROM staff WHERE staff_id = 2;
+
+
+16
+SELECT SUM(amount) FROM payment WHERE staff_id = 1 AND payment_date BETWEEN '2005-07-01' AND '2005-08-31';
+SELECT SUM(amount) FROM payment WHERE staff_id = 2 AND payment_date BETWEEN '2005-07-01' AND '2005-08-31';
+
+
+17
+SELECT email FROM customer WHERE email NOT LIKE '%sakilacustomer.org';
+
+
+18
+SELECT COUNT(active) FROM customer WHERE store_id = 1;
+SELECT COUNT(active) FROM customer WHERE store_id = 2;
+
+
+19
+SELECT COUNT(rental_id) FROM rental WHERE return_date IS NULL AND staff_id = 1;
+SELECT COUNT(rental_id) FROM rental WHERE return_date IS NULL AND staff_id = 2;
+
+
+20
+SELECT MIN(rental_date) FROM rental WHERE return_date IS NULL;
+SELECT customer_id FROM rental WHERE rental_date = '2005-08-21 00:30:32' AND return_date IS NULL;
+SELECT address_id FROM customer WHERE customer_id = 554;
+SELECT phone FROM address WHERE address_id = 560;

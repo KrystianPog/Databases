@@ -1,0 +1,92 @@
+-- zadanie 1
+CREATE OR REPLACE TABLE zad_1
+(SELECT city.city, city.city_id, COUNT(payment.payment_id) as `ilość zamówień`
+FROM sakila.city
+JOIN sakila.address
+USING(city_id)
+JOIN sakila.customer
+USING(address_id)
+JOIN sakila.payment
+USING(customer_id)
+GROUP BY city
+ORDER BY `ilość zamówień` DESC
+LIMIT 5);
+
+SELECT first_name, last_name
+FROM sakila.customer
+JOIN sakila.address
+USING(address_id)
+WHERE city_id IN (SELECT city_id FROM zad_1)
+AND LENGTH(last_name) > 5;
+
+-- rozwiązanie z błędem
+CREATE OR REPLACE TABLE zad_1
+SELECT first_name, last_name
+FROM sakila.customer
+JOIN sakila.address
+USING(address_id)
+WHERE city_id IN 
+(SELECT city.city, city.city_id, COUNT(payment.payment_id) AS `ilość zamówień`
+FROM sakila.city
+JOIN sakila.address
+USING(city_id)
+JOIN sakila.customer
+USING(address_id)
+JOIN sakila.payment
+USING(customer_id)
+GROUP BY city
+ORDER BY `ilość zamówień` DESC
+LIMIT 5)
+AND LENGTH(last_name) > 5;
+
+-- prawidłowe rozwiązanie
+
+
+-- zadanie 2
+CREATE OR REPLACE TABLE zad_2
+(SELECT title as `tytuły`, length FROM sakila.film
+WHERE length = 47 OR length = 50);
+
+SELECT first_name, last_name
+FROM sakila.customer
+JOIN sakila.rental
+USING(customer_id)
+JOIN sakila.inventory
+USING(inventory_id)
+JOIN sakila.film
+USING(film_id)
+WHERE title IN (SELECT tytuły FROM zad_2);
+
+
+-- zadanie 3
+CREATE OR REPLACE TABLE zad_3
+(SELECT store_id, title, COUNT(inventory_id) AS `ilość`
+FROM sakila.inventory
+JOIN sakila.film
+USING(film_id)
+GROUP BY title, store_id 
+ORDER BY ilość DESC);
+
+SELECT store_id, MAX(ilość), GROUP_CONCAT(title ORDER BY title)
+FROM zad_3
+GROUP BY store_id;
+
+
+-- zadanie 4
+CREATE OR REPLACE TABLE zad_4
+SELECT film.title, category.name AS `typ_filmu`, COUNT(DISTINCT rental.rental_id) AS `liczba_wypożyczeń`, COUNT(DISTINCT inventory.inventory_id) AS ` liczba_kopii`
+FROM sakila.film
+JOIN sakila.film_category
+USING(film_id)
+JOIN sakila.category
+USING(category_id)
+JOIN sakila.inventory
+USING(film_id)
+JOIN sakila.rental
+ON(inventory.inventory_id = rental.inventory_id)
+GROUP BY title;
+
+SELECT typ_filmu, SUM(liczba_wypożyczeń)/SUM(liczba_kopii) AS `ranking`
+FROM zad_4
+GROUP BY typ_filmu
+ORDER BY ranking DESC;

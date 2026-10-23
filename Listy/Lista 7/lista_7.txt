@@ -1,0 +1,23 @@
+Zadania od nas:
+1. Wypisz wszystkie adresy, których numer jest podzielny przez pierwszą cyfrę numeru telefonu.
+
+SELECT address FROM address 
+WHERE LEFT(address, INSTR(address, ' ')) % SUBSTRING(phone,1,1) = 0;
+
+2. Wskaż po 5 filmów w języku angielskim z najlepszym stosunkiem długości filmu do ceny wypożyczenia, z każdej kategorii wiekowej, które są odpowiednie dla 16 latka oglądającego film samemu.
+
+
+
+Zadania otrzymane:
+
+1. Wyświetlić nazwy filmów które zaczynają się na literę a,b lub c o długość przekraczającej 60min posortowane w kolejności odwrotnej względem długości.
+
+Select title FROM film 
+WHERE SUBSTRING(title,1,1) in ("A","B","C") and length > 60 
+ORDER BY length DESC;
+
+2.Wyświetl posortowaną listę filmów w opisie których występuje słowo 'Drama'. Zamiast opisów wstawić kolumnę, w której ucinamy pierwszą literę A, która występuje we wszystkich opisach.
+
+SELECT title, SUBSTRING(description, 3) AS 'opis bez a' FROM film
+WHERE INSTR(description,'Drama')
+ORDER BY title;

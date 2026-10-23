@@ -1,0 +1,26 @@
+1
+SELECT COUNT(emp_no) FROM dept_emp WHERE to_date >= CURTIME();
+
+
+2
+SELECT COUNT(Distinct title) FROM titles;
+
+
+3
+SELECT AVG(salary) FROM salaries WHERE to_date >= CURTIME();
+SELECT STD(salary) FROM salaries WHERE to_date >= CURTIME();
+
+
+4
+SELECT MAX(birth_date), MIN(birth_date) FROM employees;
+SELECT DATEDIFF(MAX(birth_date), MIN(birth_date)) FROM employees;
+SELECT emp_no FROM employees WHERE birth_date = '1965-02-01' OR birth_date = '1952-02-01';
+
+
+5
+SELECT DATEDIFF(MAX(birth_date), MIN(birth_date)) FROM employees WHERE gender = 'M';
+SELECT DATEDIFF(MAX(birth_date), MIN(birth_date)) FROM employees WHERE gender = 'F';
+
+
+6
+SELECT MAX(salary * (DATEDIFF(to_date, from_date))/30) FROM salaries WHERE to_date <= CURTIME();
